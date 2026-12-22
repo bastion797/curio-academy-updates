@@ -1,20 +1,24 @@
 {
   "app": {
-    "version": "1.2.0",
-    "notes": "Pin courses to Home, resume each course separately and search with Ctrl+K. Focus mode keeps your place while you read and practice. Retry the exact questions you missed. Try the new interactive board in Game Development, lesson 3.",
+    "version": "1.3.0",
+    "notes": "Start with Getting started on Explore. All 54 courses include new introductory readings and independent final challenges. Follow new worked explanations in all 699 lessons, transition readings between projects and two concept questions per lesson. Extra readings from your local Ollama model are optional. This application update includes the new material.",
     "files": {
-      "app.js": "381abb109b66b039aea75187b70806827fcfdaa4bdfdce32c637bd5ccfbbb0a2",
+      "app.js": "c3d2ea7dd25f85c355498d8ebccafdf22c579c7551fb93c20de247cf92e08257",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
       "boot.js": "745cdc3c8f5def2251bb006ee5d615edf9551d3b8346d623e6c35c24aff57742",
       "campus.js": "440c163c5d3fa8f8a94b7674ad89b7429ec295e4ceacc8d9fc3e326dbce403f9",
       "home.css": "14a68dec849405615a078cc52ce40873093afd498b73f26ce7cc0395de7cd2bb",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
-      "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b"
+      "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
+      "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
+      "illustrated.css": "c8fd1f50d4102b1fc6c23822b4ee4af65e12811e810e895dca7bd78606cc4eda",
+      "longform.js": "984d016b961de42ddefe96f5af0deff4cfc8f6861cd4374e4c521fecdbfedb3f",
+      "reader.js": "7ae033069d4b4ed9b660cf331939a9ff2dce9c6e15214ca2534dc2238e212360"
     }
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Your existing courses and projects work with the updated study tools.",
+    "notes": "The original reference and art bundle is unchanged. Install Application 1.3.0 for the new course readings, tour and challenges.",
     "files": {}
   }
 }
