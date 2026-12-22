@@ -1,5 +1,6 @@
 const $=x=>document.getElementById(x),s=JSON.parse(localStorage.curio||'{"done":{},"notes":{},"code":{},"started":{}}'),save=()=>localStorage.curio=JSON.stringify(s),count=i=>courses[i].lessons.filter((_,j)=>s.done[i+'-'+j]).length
 s.portfolio??={};s.pictures??={}
+CurioCollege.setup()
 const book='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>'
 let filter='All',q=''
 function links(i){return courses[i].refs.map((r,k)=>'<a class=line target=_blank rel=noopener href="https://'+urls[i][k]+'">'+((['Source · ','Tool · ','Reference · '][k]||'Further reading · '))+r+' ↗</a>').join('')}
@@ -10,10 +11,11 @@ function render(){
  CurioDesk.route(page,i,j)
  CurioPackets.route(page,i,j)
  CurioManage.attach(page,i,j)
- if(['lesson','reading','course','project','unit','chapter','defense'].includes(page)&&courses[i])annotateVocabulary($('app'),i,['lesson','reading'].includes(page)?j:0)
+ if(['lesson','reading','course','project','unit','chapter','defense','workshop'].includes(page)&&courses[i])annotateVocabulary($('app'),i,['lesson','reading'].includes(page)?j:0)
  if(page==='seminar'&&workshops[i])annotateVocabulary($('app'),27+i,0)
  window.CurioHome?.route(page,i)
  CurioSchool.ready(page,i,j)
+ CurioCollege.ready(page,i,j)
  window.CurioFocus?.route(page,i,j)
 }
 function renderPage(){
@@ -21,6 +23,10 @@ halt?.()
 let [page,a,b]=(location.hash.slice(1)||'home').split('/'),i=+a,j=+b,c=courses[i],key=i+'-'+j,mine=page==='mine',res=page==='resources'
 document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('sel',x.id!=='brand'&&(x.hash==='#'+(location.hash.slice(1).split('/').slice(0,page==='hub'?2:1).join('/')||'home'))))
 scrollTo(0,0)
+if(page==='paths54')return CurioCollege.list()
+if(page==='case14'&&c)return CurioCollege.sit(i)
+if(page==='program'&&c)return CurioCollege.program(i)
+if(page==='workshop'&&c&&CurioCollege.items(i)[j])return CurioCollege.workshop(i,j)
 if(page==='start')return CurioSchool.chooser(i,j===1)
 if(page==='defense'&&c)return CurioSchool.defense(i)
 if(page==='updates'||page==='editor')return CurioManage.show(page,a,b)
@@ -38,7 +44,7 @@ if(page==='tools')return shelf(i)
 if(page==='plans')return plans()
 if(page==='plan'&&sequences[i])return plan(i)
 if(page==='unit'&&modules[i]?.[j])return assignment(i,j)
-if(page==='read'&&sequences[i]?.flat().includes(b))return assignment(i,j,b)
+if(page==='read'&&sequences[i]&&Object.hasOwn(library,b))return assignment(i,j,b)
 if(page==='seminar'&&workshops[i])return seminar(i,j)
 if((page==='exam'||page==='missed')&&c)return exam(i,j,page==='missed')
 if(page==='path'&&departments[i])return track(i)
@@ -81,7 +87,8 @@ function paint(n){
 let colors=['#b7dcff','#a999da','#63459a','#261c4b','#ffad78','#fff2ad','#448376','#a05553'],color=3,stack=[],drag=false
 $('lab').innerHTML='<div class=tools>'+colors.map((x,i)=>'<button class="sw '+(i===3?'picked':'')+'" aria-label="'+['Sky','Lavender','Purple','Deep violet','Peach','Yellow','Green','Brown'][i]+'" style="background:'+x+'"></button>').join('')+'</div><canvas width=32 height=18 id=pad></canvas><div class=tools><button id=undo>Undo</button><button id=clear>Clear</button><button id=png>Save PNG</button></div><p><small>Saved for this project · Use Krita for full-size work</small></p>'
 let el=$('pad'),ctx=el.getContext('2d');s.pictures[n]??=(n===0&&s.pic?s.pic:Array(576).fill(0))
-function draw(){s.pictures[n].forEach((v,k)=>{ctx.fillStyle=colors[v];ctx.fillRect(k%32,Math.floor(k/32),1,1)});save()}draw()
+const preview=addDrawingControls(el,ctx,n)
+function draw(){s.pictures[n].forEach((v,k)=>{ctx.fillStyle=colors[v];ctx.fillRect(k%32,Math.floor(k/32),1,1)});preview();save()}draw()
 document.querySelectorAll('.sw').forEach((x,k)=>x.onclick=()=>{document.querySelector('.picked').classList.remove('picked');x.classList.add('picked');color=k})
 let prev
 el.onpointerdown=e=>{stack.push([...s.pictures[n]]);drag=true;prev=null;el.setPointerCapture(e.pointerId);el.onpointermove(e)}
@@ -90,3 +97,34 @@ el.onlostpointercapture=()=>drag=false;$('undo').onclick=()=>{if(stack.length){s
 }
 onresize=size;onhashchange=()=>{filter='All';q='';render()}
 if(!localStorage.curio)save()
+
+
+function addDrawingControls(el,ctx,n){
+ const frame=document.createElement('div')
+ frame.className='cuDrawing'
+ el.before(frame)
+ frame.appendChild(el)
+ frame.insertAdjacentHTML('beforeend',`<div class=cuGrid aria-hidden=true></div>`)
+ frame.insertAdjacentHTML('beforebegin',`<div class="cuBtns cuBrush"><button id=cuGridToggle aria-pressed=true>Grid on</button><button id=cuZone aria-pressed=false>Outline 8 × 6</button><button id=cuGray aria-pressed=false>Grayscale preview</button></div>`)
+ frame.insertAdjacentHTML('afterend',`<div class=cuThumbnails><canvas id=cuWhole width=32 height=18 aria-label="Whole drawing at thumbnail size"></canvas><canvas id=cuCrop width=8 height=6 aria-label="First eight columns and six rows"></canvas><small id=cuPos>32 × 18 · Thumbnail</small></div><p id=cuWhich>Choose a color, then draw one square at a time. The grid and previews do not change the saved PNG.</p>`)
+ const grid=frame.querySelector('.cuGrid')
+ const update=()=>{
+  $('cuWhole')?.getContext('2d').drawImage?.(el,0,0)
+  $('cuCrop')?.getContext('2d').drawImage?.(el,0,0,8,6,0,0,8,6)
+ }
+ const toggle=(id,fn)=>{$(id).onclick=()=>{const b=$(id),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));fn(on)}}
+ toggle('cuGridToggle',on=>{grid.classList.toggle('cuNoGrid',!on);$('cuGridToggle').textContent=on?'Grid on':'Grid off'})
+ toggle('cuZone',on=>{
+  grid.classList.toggle('cuOutline',on);$('cuCrop').hidden=!on
+  $('cuWhich').textContent=on?'The outline marks the top left 8 × 6 cells. For a yellow sun, paint columns 4–5 on row 2, 3–6 on rows 3 and 4, then 4–5 on row 5. The small square preview shows this area.':'The thumbnail shows the full 32 × 18 image. Save PNG keeps the original colors and omits the grid.'
+ })
+ toggle('cuGray',on=>{$('cuWhole').style.filter=$('cuCrop').style.filter=on?'grayscale(1)':''})
+ el.addEventListener?.('pointermove',e=>{
+  const r=el.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*32/r.width)+1,y=Math.floor((e.clientY-r.top)*18/r.height)+1
+  if(x>=1&&x<=32&&y>=1&&y<=18)$('cuPos').textContent=`Column ${x} · Row ${y}`
+ })
+ $('cuCrop').hidden=true
+ if(n===0&&location.hash.split('/')[2]==='0')$('cuZone').click()
+ return update
+}
+

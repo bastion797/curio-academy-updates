@@ -144,6 +144,8 @@ function studyIndex(){
    put('Projects',p.field+' · '+p.name,c.title,'#project/'+i+'/'+n)
    put('Lessons',casebooks[i][n][0],c.title+' · Chapter','#chapter/'+i+'/'+n)
   })
+  CurioCollege.items(i).forEach(([t,why],j)=>put('Lessons',t,c.title+' · Workshop '+(j+1),'#workshop/'+i+'/'+j,why))
+  put('Courses',c.title+' · Extended study','Eight stages and a portfolio','#program/'+i,'university independent study')
   c.lessons.forEach(([t,why],j)=>put('Lessons',t,c.title+' · Lesson '+(j+1),'#lesson/'+i+'/'+j,why))
   modules[i].forEach(([t],j)=>put('Lessons',t,c.title+' · Applied module','#unit/'+i+'/'+j))
  })

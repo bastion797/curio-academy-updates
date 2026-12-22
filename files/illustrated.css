@@ -106,3 +106,90 @@ body.caDay .longform .prose .csTutor a{color:#5b3388}
 #app .csExtra [hidden]{display:none}
 #app .csExtra select{background:#292843;color:#f3ebff;border:1px solid #555071;padding:7px;border-radius:8px;display:block;max-width:100%}
 .csGenerated{white-space:pre-wrap;overflow-wrap:anywhere;margin:1.2em auto;max-width:68ch;font:normal 1.1rem/1.75 system-ui}
+
+.cuStudy{--cue:#92e3d4;--edg:#414561;--sheet:#1b2435;--mute:#bfc7de;--tint:#262940;overflow-wrap:anywhere}
+.caDay .cuStudy{--cue:#0f635c;--edg:#bdc6d4;--sheet:#e5f3f1;--mute:#414868;--tint:#eeebf6}
+.cuStudy .storyHead h1{font-size:clamp(30px,4vw,46px);line-height:1.12}
+.cuStudy h2{font-size:clamp(23px,3vw,30px);margin:6px 0 15px;line-height:1.24}
+.cuStudy .panel h3{margin:19px 0 8px;line-height:1.38}
+.cuStudy .panel p{font-size:1.035em;line-height:1.76;margin:12px 0 20px;max-width:72ch}
+.cuStudy .panel,.cuStudy .cuWorked,.cuStudy .storyHead,.cuStudy .cuPart>*{min-width:0;box-sizing:border-box}
+.cuStudy .cuLead p:first-child{margin-top:0}
+.cuStudy .cuWorked,.cuStudy .cuOriginal,.cuStudy .cuFeedback:not(:empty){background:var(--sheet);padding:clamp(14px,3vw,23px);border-radius:4px 15px 15px 4px;border-left:3px solid var(--cue);margin:20px 0;line-height:1.65}
+.cuStudy .cuWorked>*:first-child{margin-top:0}
+.cuStudy .cuWorked>*:last-child{margin-bottom:0}
+.cuStudy pre{font:15px/1.7 ui-monospace,monospace;overflow:auto;background:#111321;color:#e9ebff;padding:15px;tab-size:3;border:1px solid #393d53;border-radius:11px;white-space:pre;word-break:normal}
+.cuStudy .cuRef,#cuHome a{font-size:15px;text-underline-offset:.22em}
+.cuStudy .cuRef,.cuStudy .cuBook small,.cuStudy .cuStatus,.cuStudy .cuStats span{color:var(--mute)}
+#cuHome,.cuBtns,.cuStats,.cuWorkshop,.cuBook,#cuChoices button,.cuPart summary{display:flex;align-items:center;gap:12px}
+#cuHome{flex-wrap:wrap;justify-content:space-between;margin:12px 3px}
+#cuHome a{text-decoration:none}
+#cuHome a:hover{text-decoration:underline}
+.cuBtns{flex-wrap:wrap;margin:16px 0}
+.cuBtns>*{max-width:100%;white-space:normal;line-height:1.4}
+.cuStudy details>summary{font-weight:650;line-height:1.48;cursor:pointer;padding:9px 0}
+.cuNote,.cuWorkshop{border-radius:11px;border:1px solid #455675;background:#202a3d;color:#cdd9fa;text-decoration:none;font-size:16px;line-height:1.5;padding:14px 17px;margin:14px 0}
+.cuNote{display:block}
+.cuWorkshop{justify-content:space-between}
+.cuWorkshop small,.cuStudy .cuBook small{display:block;font-size:14px;line-height:1.48}
+.cuWorkshop small,.cuWorkshop b{color:#92e3d4}
+.cuWorkshop strong{display:block;font-size:17px;color:#faf7ff;margin-top:4px}
+a.cuNote:hover,a.cuWorkshop:hover{border-color:#89e1d1}
+.caDay .cuNote,.caDay .cuWorkshop{background:#e6eafa;color:#2a3554;border-color:#bec7df}
+.caDay .cuWorkshop strong{color:#282d45}
+.caDay .cuWorkshop b,.caDay .cuWorkshop small{color:#0a6258}
+.cuStats{background:var(--tint);border-radius:12px;padding:15px;margin:15px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cuStats span{font-size:14px}
+.cuStats b{display:block;color:var(--cue);font-size:1.3em}
+.cuStudy .caField{display:block;font-weight:650;margin:16px 0 6px}
+.cuStudy textarea,.cuStudy select,.cuStudy #cuSearch{box-sizing:border-box;width:100%;max-width:100%;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--edg);padding:14px}
+.cuStudy textarea{min-height:122px;resize:vertical;line-height:1.55}
+.cuStudy .cuStatus{font-size:15px;line-height:1.5}
+.cuOriginal{white-space:pre-wrap}
+#cuChoices button{line-height:1.48;font-size:1em;background:transparent;width:100%;text-align:left;margin:10px 0;border-radius:13px;padding:14px;border:1px solid var(--edg);white-space:normal}
+#cuChoices button b,.cuPart summary b{color:var(--cue);font:600 15px ui-monospace,monospace}
+#cuChoices button:hover,#cuChoices [aria-pressed=true]{background:var(--sheet);border-color:var(--cue)}
+.cuStudy .cuFeedback:not(.cuCorrect){border-color:#f5bc81}
+.cuStudy .cuPart{padding:8px clamp(14px,3vw,25px);margin:11px 0}
+.cuStudy .cuPart[open]{padding-bottom:20px}
+.cuPart summary span,.cuBook>div{flex:1}
+.cuPart summary small{color:var(--mute);font-size:14px}
+.cuPart summary:after{content:'+';font-size:20px;color:var(--cue)}
+.cuPart[open] summary:after{content:'−'}
+.cuBook{border-top:1px solid var(--edg);text-decoration:none;line-height:1.5;padding:14px 3px}
+.cuBook:hover strong{text-decoration:underline}
+.cuBook b{font-size:14px;color:var(--cue)}
+.cuStudy a:focus-visible,.cuStudy summary:focus-visible,.cuStudy button:focus-visible,.cuStudy textarea:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
+@media(max-width:590px){
+ .cuStudy .storyHead{display:block}
+ .cuStudy .storyHead .scene{width:100%;aspect-ratio:3.6;margin-bottom:15px;background-size:312% auto}
+ .cuStudy .cuStats{padding:12px;gap:7px}
+ .cuStats span{font-size:12px}
+ .cuStudy .panel p{font-size:17px;line-height:1.66}
+ .cuPart summary{gap:8px}
+ .cuStudy pre{font-size:13px}
+ .cuStudy .cuBtns>*{display:block;box-sizing:border-box;text-align:center;width:100%}
+ .cuNote,.cuWorkshop{padding:12px}
+}
+.cuSource{border-top:1px solid var(--edg);padding-top:8px;margin-top:25px}
+.cuSource button[hidden]{display:none}
+.cuSource .cuLogItem{background:var(--sheet);padding:10px 16px;margin:11px 0 1px;border-radius:14px}
+.cuLogItem input{width:100%;max-width:100%;box-sizing:border-box}
+.cuLogItem summary{overflow-wrap:anywhere}
+.cuDrawing{position:relative;margin:15px 0}
+.cuDrawing #pad{margin:0;display:block;width:100%;height:auto;aspect-ratio:32/18}
+.cuGrid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,#15103263 1px,transparent 1px),linear-gradient(0deg,#15103263 1px,transparent 1px);background-size:calc(100% / 32) calc(100% / 18)}
+.cuGrid.cuNoGrid{background:none}
+.cuOutline:after{position:absolute;content:"";left:0;top:0;width:25%;height:33.3333%;box-sizing:border-box;outline:2px solid #ffe295;box-shadow:0 0 0 1px #221438 inset}
+.cuBrush button[aria-pressed=true]{color:#161733;background:#9ce7d2}
+.cuThumbnails{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.cuThumbnails canvas{margin:0;cursor:auto;width:96px;height:54px;image-rendering:pixelated}
+.cuThumbnails #cuCrop{width:72px;height:54px}
+.cuThumbnails #cuCrop[hidden]{display:none}
+.cuStudy #cuK{accent-color:#8ac9ba;cursor:pointer;padding:0}
+.cuSetup{margin-bottom:12px;padding:12px;border-radius:12px;background:#27293d}
+.cuSetup summary{cursor:pointer;font-size:.93em;line-height:1.5;color:#c7c6f4}
+.caDay .cuSetup{background:#edecfb}
+.caDay .cuSetup summary{color:#443660}
+.cuStudy.cuFoundation{padding:17px 21px;border-left:3px solid var(--cue);margin:20px 0;background:var(--sheet);border-radius:3px 13px 13px 3px}
+.cuStudy.cuFoundation p:last-child{margin-bottom:0}
