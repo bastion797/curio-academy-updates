@@ -1,14 +1,20 @@
 {
   "app": {
-    "version": "1.1.1",
-    "notes": "See when Curio last checked, which updates are available, and how to retry offline. Update controls now wait for the current check or installation to finish.",
+    "version": "1.2.0",
+    "notes": "Pin courses to Home, resume each course separately and search with Ctrl+K. Focus mode keeps your place while you read and practice. Retry the exact questions you missed. Try the new interactive board in Game Development, lesson 3.",
     "files": {
+      "app.js": "381abb109b66b039aea75187b70806827fcfdaa4bdfdce32c637bd5ccfbbb0a2",
+      "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
+      "boot.js": "745cdc3c8f5def2251bb006ee5d615edf9551d3b8346d623e6c35c24aff57742",
+      "campus.js": "440c163c5d3fa8f8a94b7674ad89b7429ec295e4ceacc8d9fc3e326dbce403f9",
+      "home.css": "14a68dec849405615a078cc52ce40873093afd498b73f26ce7cc0395de7cd2bb",
+      "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b"
     }
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "The original Windows course library is current.",
+    "notes": "Your existing courses and projects work with the updated study tools.",
     "files": {}
   }
 }
