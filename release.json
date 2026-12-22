@@ -1,9 +1,9 @@
 {
   "app": {
-    "version": "1.6.0",
-    "notes": "New First principles tutorials for every course and 699 new practice problems with worked solutions. Save your first answer, compare reasoning, flag items for practice and export notes from the course map.",
+    "version": "1.7.0",
+    "notes": "Open any course to start its three-part book. Practice with 108 cumulative assignments and 54 independent projects. Save answers and evidence, compare reasoning and export a study record. Includes clearer case exam questions and solutions.",
     "files": {
-      "app.js": "c1a4eecb44f6e05297126912a8308b60daa1cf19338ed251bcdccb414fa15cf5",
+      "app.js": "a75ba1e4f59814dccbb475dd7ef812d530d8d01c9d6172d699c8ab6456fcedb9",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
       "boot.js": "358d1c97430ed878e24430b9eaa9177acf345aa0b5b565ec5f2c8324e9bc2128",
       "campus.js": "440c163c5d3fa8f8a94b7674ad89b7429ec295e4ceacc8d9fc3e326dbce403f9",
@@ -11,15 +11,15 @@
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
-      "illustrated.css": "7daa00a2ef80fa564053a0869d6bf9ce08cc8905aa70c2f32bfdd4e04c630cb9",
+      "illustrated.css": "3f95100c8f30303815f72168d7291358d29808c4fad03da50eb55b4117ec55a8",
       "longform.js": "984d016b961de42ddefe96f5af0deff4cfc8f6861cd4374e4c521fecdbfedb3f",
       "reader.js": "7ae033069d4b4ed9b660cf331939a9ff2dce9c6e15214ca2534dc2238e212360",
-      "curriculum.js": "3f55c366eb38b7772aef37b4844854c56c4ea392b45f6d29d3a47d133b77d673"
+      "curriculum.js": "b0ec314979cec8152f0beff0a7de827606de6570b3e490ca29385b6dc682ec01"
     }
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 1.6.0 to receive the teaching and navigation changes.",
+    "notes": "Install Application 1.7.0 to receive the teaching and navigation changes.",
     "files": {}
   }
 }
