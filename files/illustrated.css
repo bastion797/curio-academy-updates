@@ -193,3 +193,14 @@ a.cuNote:hover,a.cuWorkshop:hover{border-color:#89e1d1}
 .caDay .cuSetup summary{color:#443660}
 .cuStudy.cuFoundation{padding:17px 21px;border-left:3px solid var(--cue);margin:20px 0;background:var(--sheet);border-radius:3px 13px 13px 3px}
 .cuStudy.cuFoundation p:last-child{margin-bottom:0}
+.road15{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.road15 select,.review15 select,#find15{background:var(--panel,#24243a);color:inherit;border:1px solid #918ba6;border-radius:10px;font:inherit;max-width:100%;padding:10px;min-width:0}
+.road15 select{flex:1 1 240px;width:0}
+.grid15{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:16px}
+.grid15 a:not([hidden]){display:flex;justify-content:space-between;gap:8px;padding:10px;border-bottom:1px solid #9689ab50}
+.grid15 small{white-space:nowrap}
+.review15{margin:12px 0}
+.review15 textarea{width:100%;min-height:100px;display:block;margin:10px 0}
+#why15{margin:20px 0;padding:18px;border-left:3px solid #8bc9bc}
+.caDay .road15 select,.caDay #find15,.caDay .review15 select{background:white;color:#24243a}
+@media(max-width:640px){#csWelcome>span>span{display:block!important;font-size:13px}#csWelcome>span{min-width:0}#csWelcome strong{flex-shrink:0}.road15 select{order:-1;flex-basis:100%}.road15 a,.road15 button{padding:9px 4px}.road15{justify-content:space-between}}
