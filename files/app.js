@@ -10,9 +10,10 @@ function render(){
  CurioDesk.route(page,i,j)
  CurioPackets.route(page,i,j)
  CurioManage.attach(page,i,j)
- if(['lesson','reading','course','project','unit','chapter'].includes(page)&&courses[i])annotateVocabulary($('app'),i,['lesson','reading'].includes(page)?j:0)
+ if(['lesson','reading','course','project','unit','chapter','defense'].includes(page)&&courses[i])annotateVocabulary($('app'),i,['lesson','reading'].includes(page)?j:0)
  if(page==='seminar'&&workshops[i])annotateVocabulary($('app'),27+i,0)
  window.CurioHome?.route(page,i)
+ CurioSchool.ready(page,i,j)
  window.CurioFocus?.route(page,i,j)
 }
 function renderPage(){
@@ -20,6 +21,8 @@ halt?.()
 let [page,a,b]=(location.hash.slice(1)||'home').split('/'),i=+a,j=+b,c=courses[i],key=i+'-'+j,mine=page==='mine',res=page==='resources'
 document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('sel',x.id!=='brand'&&(x.hash==='#'+(location.hash.slice(1).split('/').slice(0,page==='hub'?2:1).join('/')||'home'))))
 scrollTo(0,0)
+if(page==='start')return CurioSchool.chooser(i,j===1)
+if(page==='defense'&&c)return CurioSchool.defense(i)
 if(page==='updates'||page==='editor')return CurioManage.show(page,a,b)
 if(page==='settings'||page==='desk')return CurioDesk.show(page)
 if(page==='majors'||page==='electives')return Degrees.show(page)
@@ -51,7 +54,7 @@ let [title,why,task,test,answer,sample]=c.lessons[j]
 
 $('app').innerHTML=lessonBody(i,j,n,step)
 mountReader()
-if(location.hash.endsWith('/practice'))$('part2').scrollIntoView({block:'start'})
+if(location.hash.endsWith('/practice'))$('part3').scrollIntoView({block:'start'})
 if(location.hash.endsWith('/case'))$('part6').scrollIntoView({block:'start'})
 s.predictions??={}
 $('forecast').value=s.predictions[key]||''

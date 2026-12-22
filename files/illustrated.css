@@ -1,0 +1,108 @@
+.storyHead{display:flex;gap:24px;align-items:center;margin:6px 0 22px}
+.storyHead>div:last-child{min-width:0}
+.storyHead .scene{background-size:312% 312%;width:32%;aspect-ratio:3/2;flex-shrink:0;border-radius:18px;box-shadow:0 0 0 1px #534977 inset}
+.storyHead h1{overflow-wrap:anywhere;margin:8px 0;line-height:1.13}
+.storyHead .tag{margin:0;letter-spacing:1.3px}
+.reader .plate,.reader .chain{margin:20px 0 6px;padding:18px;background:#111322;border:1px solid #363951;border-radius:14px}
+.reader figcaption{font-weight:650;font-size:16px;color:#f1ebff;margin-bottom:12px}
+.reader .plate svg{width:100%;display:block;max-width:540px;margin:auto}
+.reader .plate details{margin:12px 0 0}
+.reader .plate p,.lesson .bib .credit{font-size:16px}
+.reader .steps{display:flex;align-items:center;gap:8px}
+.reader .steps div{flex:1;min-width:0;align-self:stretch;font-size:16px;font-weight:600;line-height:1.45;padding:14px;border-radius:12px;background:#23283f;overflow-wrap:anywhere}
+.reader .steps div:nth-of-type(2){background:#352d49}
+.reader .steps div:last-child{background:#193c3d}
+.steps div>span:first-child{display:block;color:#a4cfff;font:600 13px monospace;margin-bottom:10px}
+.steps div:nth-of-type(2)>span:first-child{color:#d7b2ff}
+.steps div:last-child>span:first-child{color:#8fe6c8}
+.steps i{font-style:normal;color:#aba5c6;font-size:21px}
+.chain button{padding:6px 12px;font-size:14px;margin-top:14px}
+.panel a.refLink{display:block;color:#c4cee8;font-size:14px;line-height:1.65;overflow-wrap:anywhere;margin:10px 0 20px}
+.refLink span{color:#b9deff;background:#25334c;padding:3px 7px;border-radius:5px;font-size:12px;font-weight:650;margin-right:4px;white-space:nowrap}
+.panel a.refLink:hover{text-decoration:underline;color:white}
+.panel a.refLink:last-child{margin-bottom:6px}
+.reader .closer{background:linear-gradient(115deg,#22233b,#1b1b30)}
+.bib .credit{color:#bfc0d9;border-top:1px solid #414161;padding-top:16px}
+.readingRow{padding:12px 0;border-top:1px solid #36384d}
+.chapterList>summary{font-weight:600}
+.reader .readingRow .refLink{margin:7px 0}
+@media(max-width:600px){
+.storyHead{gap:14px}.storyHead .scene{width:31%;aspect-ratio:3/2}
+.storyHead h1{font-size:clamp(24px,6.9vw,33px)}.storyHead .tag{font-size:10px}
+.reader .plate,.reader .chain{padding:12px;margin:14px -6px 6px}
+.reader .steps{flex-direction:column;gap:2px}
+.reader .steps div{display:flex;gap:12px;align-items:center;padding:12px}
+.steps div>span:first-child{margin:0}
+.steps i{transform:rotate(90deg);font-size:17px;line-height:1.15}
+.reader .plate details{padding:0 8px}
+.reader .plate svg{margin:0 -6px;width:calc(100% + 12px)}
+.jump button{padding:6px 8px}
+}
+
+/* The reader and guided first session */
+#csWelcome,#csWelcome>span,.csSpread,.csLinks,.csRow{display:flex;align-items:center;gap:12px}
+.atlas #csWelcome{margin-top:17px;padding:15px 19px;justify-content:space-between;color:#e9dffe;background:linear-gradient(105deg,#292443,#1e2136);border:1px solid #474068;border-radius:15px;text-decoration:none;line-height:1.4}
+#csWelcome svg{width:23px;height:23px;flex:none;color:#dec4ff}
+#csWelcome span span{font-size:15px;color:#c8c5da}
+#csWelcome strong,.csFinalLink small,.csGoal small,.csTour small,.csRow small{color:#8be3cf;font-size:14px}
+#csWelcome:hover,.csFinalLink:hover{border-color:#8be3cf}
+.csSpread{justify-content:space-between;flex-wrap:wrap}
+.csSpread h2,.csTour h3{margin:0}
+.csLinks{flex-wrap:wrap;margin:15px 0 6px}
+.csLinks:empty{display:none}
+.csLinks a:not(.primary),.csTourLink,.csGoal a,.csGuide .panel p a{color:#d7bfff;text-decoration:underline;text-decoration-color:#a585c688;text-underline-offset:4px}
+.csGoal{border-left:3px solid #7cd6c4;padding:2px 0 2px 21px;margin:24px 0}
+#app .csGoal p{margin:4px 0;font:600 clamp(17px,2vw,20px)/1.5 system-ui;color:#f5f2ff}
+.csGoal a,.csTourLink{font:600 14px/1.55 system-ui}
+.csTourLink{display:inline-flex;margin:9px}
+.csDemo,.csTry,.csPreview,.csTour,.csQuick,.csFinalLink{display:block;background:#1c2434;border:1px solid #405461;padding:clamp(17px,3vw,28px);border-radius:18px;margin:22px 0;overflow-wrap:anywhere}
+.csDemo .lexKicker,.csTry .lexKicker,.csQuick .lexKicker{color:#92ead2}
+#app .csDemo h3,#app .csPreview h3{margin:8px 0 14px;font:700 clamp(21px,3vw,27px)/1.24 Georgia,serif}
+#app .csOpen h2,#app .csDefense h2{font:700 clamp(26px,3vw,33px)/1.2 Georgia,serif;margin:18px 0}
+#app .csOpen p,#app .csDemo p,#app .csDefense p,#app .csGuide p{font-size:1.09em;line-height:1.78;max-width:72ch}
+#app .csOpen h3{margin:1.35em 0 .32em;font-size:1.25em}
+#app :is(.csDemo,.csOpen,.csTry) p:last-child{margin-bottom:0}
+.csCode{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.65}
+.csTry,.csPreview,.csTour{background:#26233b;border-color:#534e74}
+.csPreview{margin-bottom:0}
+.csMap details,.csGuide details,.csDefense details:not(.csTry){padding:14px 0;margin:0;border-top:1px solid #3b3954}
+.csMap summary,.csGuide summary,.csDefense summary{cursor:pointer;font-size:1.08em;font-weight:650;line-height:1.55}
+.csMap summary strong{font:600 14px ui-monospace,monospace;color:#9ee7dc;margin-right:6px}
+.csMap .csRow{padding:13px 6px;border-top:1px solid #35394d;text-decoration:none;color:#e7e1fb}
+.csRow small{flex:0 0 79px}
+.csRow b{margin-left:auto}
+.csRow:hover{background:#ffffff0a}
+.csFinalLink{border-color:#426162;text-decoration:none}
+.csFinalLink strong{display:block;color:#f1ebff;margin-top:6px;font:700 23px/1.28 Georgia,serif}
+.csGuide #csCourse{display:block;max-width:100%;width:100%;margin:9px 0 0;padding:12px;font-size:1.05rem;background:#181929;border:1px solid #625588;border-radius:9px;color:#f5f3ff}
+.csTour{scroll-margin-top:100px;box-shadow:inset 4px 0 0 #baa1fa}
+.csTour:focus{outline:2px solid #cfb7ff;outline-offset:3px}
+.csTour .csSpread{margin-bottom:10px}
+.csTour #csQuit{border:none;background:transparent;font-size:14px;text-decoration:underline}
+.csQuick h4{color:#96e9d1;margin-bottom:0}
+.csQuick button[disabled]{opacity:.6}
+.csField{display:block;font-weight:630;margin:20px 0 8px;line-height:1.55}
+.csDefense textarea{width:100%;font-size:16px;line-height:1.55;min-height:92px}
+.csDefense #csSaved{display:block;margin-top:13px}
+@media(max-width:670px){
+ #csWelcome span span{display:none}
+ #csWelcome, #csWelcome>span{gap:7px}
+ .atlas #csWelcome{padding:14px 11px;font-size:14px}
+ #csWelcome svg{width:18px}
+ .csRow small{flex-basis:61px}
+ .csLinks button,.csLinks a{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+ #app .csOpen p,#app .csDemo p{font-size:1.02em}
+}
+@media print{#csWelcome,.csTour,.csTutor,.csQuick,.csDefense button{display:none}}
+body.caDay .longform .prose :is(.csTry,.csDemo){background:#ebedf5;border-color:#b3c3cd;color:#17192f}
+body.caDay .longform .prose :is(.csTry,.csDemo) :is(.lexKicker,summary){color:#18534f}
+body.caDay .longform .prose .csCode{background:#202337;color:white}
+body.caDay .longform .prose .csTutor a{color:#5b3388}
+.csTourEnd{display:block;margin:14px 0 24px auto}
+.csPreview small,.csMap small{letter-spacing:normal}
+#app .csExtra{background:#1b1d31;color:#f1edff;border:1px solid #4c4a63;padding:16px 18px;border-radius:12px;line-height:1.55;margin:16px 0}
+#app .csExtra :is(p,summary,small,label){color:#e0d9ef}
+#app .csExtra summary{cursor:pointer}
+#app .csExtra [hidden]{display:none}
+#app .csExtra select{background:#292843;color:#f3ebff;border:1px solid #555071;padding:7px;border-radius:8px;display:block;max-width:100%}
+.csGenerated{white-space:pre-wrap;overflow-wrap:anywhere;margin:1.2em auto;max-width:68ch;font:normal 1.1rem/1.75 system-ui}
