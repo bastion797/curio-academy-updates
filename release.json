@@ -1,7 +1,7 @@
 {
   "app": {
-    "version": "1.5.0",
-    "notes": "Browse all courses from Home, switch lessons, revisit questions and save your evidence. New beginner explanations in every core lesson, with practice and assessment corrections.",
+    "version": "1.6.0",
+    "notes": "New First principles tutorials for every course and 699 new practice problems with worked solutions. Save your first answer, compare reasoning, flag items for practice and export notes from the course map.",
     "files": {
       "app.js": "c1a4eecb44f6e05297126912a8308b60daa1cf19338ed251bcdccb414fa15cf5",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
@@ -11,15 +11,15 @@
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
-      "illustrated.css": "c2364f25ac95a877034208c28e50c1015e743ffd48019bbc8c707de3ea751996",
+      "illustrated.css": "7daa00a2ef80fa564053a0869d6bf9ce08cc8905aa70c2f32bfdd4e04c630cb9",
       "longform.js": "984d016b961de42ddefe96f5af0deff4cfc8f6861cd4374e4c521fecdbfedb3f",
       "reader.js": "7ae033069d4b4ed9b660cf331939a9ff2dce9c6e15214ca2534dc2238e212360",
-      "curriculum.js": "ddaed339032d157071ac7a9662587a5f12573fdc11b7ab3e0eefd5c251a01d0f"
+      "curriculum.js": "3f55c366eb38b7772aef37b4844854c56c4ea392b45f6d29d3a47d133b77d673"
     }
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 1.5.0 to receive the teaching and navigation changes.",
+    "notes": "Install Application 1.6.0 to receive the teaching and navigation changes.",
     "files": {}
   }
 }
