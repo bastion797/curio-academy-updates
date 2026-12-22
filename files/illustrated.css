@@ -204,3 +204,16 @@ a.cuNote:hover,a.cuWorkshop:hover{border-color:#89e1d1}
 #why15{margin:20px 0;padding:18px;border-left:3px solid #8bc9bc}
 .caDay .road15 select,.caDay #find15,.caDay .review15 select{background:white;color:#24243a}
 @media(max-width:640px){#csWelcome>span>span{display:block!important;font-size:13px}#csWelcome>span{min-width:0}#csWelcome strong{flex-shrink:0}.road15 select{order:-1;flex-basis:100%}.road15 a,.road15 button{padding:9px 4px}.road15{justify-content:space-between}}
+#app .deep16{padding:clamp(16px,3vw,30px);margin:20px 0;border:1px solid #9080c95e;border-radius:18px;background:linear-gradient(125deg,#9c76e90f,#65e0c509);line-height:1.72;overflow-wrap:anywhere;scroll-margin-top:98px}
+#app .deep16 .deep16{padding:0;background:none;border:0;margin-bottom:0}
+#app .deep16 summary{cursor:pointer;font-weight:700}
+#app .deep16 h2{line-height:1.2;margin:12px 0}
+#app .deep16 table{border-collapse:collapse;width:100%;table-layout:fixed;margin:18px 0;font-size:clamp(14px,1vw,17px);line-height:1.45}
+#app .deep16 td,#app .deep16 th{padding:10px;text-align:left;border:1px solid #9380b54a;white-space:normal;overflow-wrap:anywhere}
+#app .deep16 th[scope=col]{background:#9070d525}
+#app .deep16 aside{border-left:3px solid #53b99e;border-radius:0 10px 10px 0;padding:14px 18px;background:#59c6ba12;margin:16px 0}
+#app .deep16 textarea{width:100%;min-height:100px;display:block;margin:8px 0;padding:12px}
+#app #go16{cursor:pointer;max-width:100%;white-space:normal}
+#app .deep16 .own16{white-space:pre-wrap}
+#app #map16 small{flex-shrink:0}
+@media(max-width:560px){#app .deep16 td,#app .deep16 th{padding:6px}#app .deep16 .road15 button{padding:11px}#app .deep16 table{font-size:14px}}
