@@ -23,6 +23,7 @@ halt?.()
 let [page,a,b]=(location.hash.slice(1)||'home').split('/'),i=+a,j=+b,c=courses[i],key=i+'-'+j,mine=page==='mine',res=page==='resources'
 document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('sel',x.id!=='brand'&&(x.hash==='#'+(location.hash.slice(1).split('/').slice(0,page==='hub'?2:1).join('/')||'home'))))
 scrollTo(0,0)
+if(page==='book17'&&c)return CurioCollege.book17(i,j)
 if(page==='paths54')return CurioCollege.list()
 if(page==='case14'&&c)return CurioCollege.sit(i)
 if(page==='program'&&c)return CurioCollege.program(i)

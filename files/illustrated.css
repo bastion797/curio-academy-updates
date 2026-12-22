@@ -217,3 +217,38 @@ a.cuNote:hover,a.cuWorkshop:hover{border-color:#89e1d1}
 #app .deep16 .own16{white-space:pre-wrap}
 #app #map16 small{flex-shrink:0}
 @media(max-width:560px){#app .deep16 td,#app .deep16 th{padding:6px}#app .deep16 .road15 button{padding:11px}#app .deep16 table{font-size:14px}}
+
+#app .launch17{margin:20px 0;border:1px solid #584971;border-radius:18px;background:linear-gradient(120deg,#2b2244,#181b32);display:flex;align-items:center;gap:24px;padding:clamp(18px,3vw,30px)}
+.launch17 h2,.coursebook17 h2{font-family:Georgia,serif;line-height:1.2;margin:10px 0}
+.launch17 .scene{flex:none;width:25%;aspect-ratio:1.25;border-radius:12px;background-size:312% 312%}
+.launch17>div{min-width:0;overflow-wrap:anywhere}
+#app .entry17{display:block;margin:12px 0 16px;padding:10px 14px;border-radius:9px;border-left:3px solid #bda5ff;color:#e2d7ff;background:#ae8bf512;font:600 15px/1.5 system-ui;overflow-wrap:anywhere}
+#app .entry17:hover{background:#ae8bf524}
+#app .turn17,.toc17{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:12px 0}
+#app .turn17 a,#app .turn17 button,.toc17 a{padding:10px 0;font:600 15px/1.45 system-ui;color:#d6c4ff;overflow-wrap:anywhere;white-space:normal}
+#app .turn17 .primary,#app .coursebook17 .primary{color:#17122b;background:#ddceff;border-radius:10px;padding:12px 18px;display:inline-block;font-weight:680}
+.toc17{border-block:1px solid #3b384c;margin:18px 0 26px;gap:2px 16px}
+.toc17 a[aria-current=page]{color:#93f1d2;box-shadow:inset 0 -3px #79d7bb}
+#app .turn17 a:hover,.toc17 a:hover{text-decoration:underline}
+#app .turn17 button{padding:9px 14px}
+#large17[aria-pressed=true]{box-shadow:inset 0 0 0 2px #a2e2cb}
+#app .coursebook17{max-width:830px;overflow-wrap:anywhere;margin:auto;padding-bottom:62px}
+#app .coursebook17 .panel{padding:clamp(17px,3.5vw,38px)}
+#app .coursebook17 .passage17{background:linear-gradient(165deg,#22213a,#191a2b);border-top:3px solid #a38cd9}
+#app .passage17 p{font:20px/1.76 Georgia,serif;color:#f5f1fb;margin:0 0 1.1em}
+#app.largePrint .coursebook17 p{font-size:23px;line-height:1.8}
+#app .coursebook17 pre{max-width:100%;background:#10111f;border:1px solid #3c3b56;padding:16px;border-radius:12px;overflow:auto;white-space:pre;line-height:1.58;font-size:15px}
+#app .coursebook17 code{font-family:Consolas,monospace;color:#a7ebdf;font-size:.9em}
+#app .coursebook17 textarea{width:100%;margin:9px 0 14px;display:block;min-height:132px;line-height:1.55;padding:13px;resize:vertical}
+#app .coursebook17 small{display:block;margin:10px 0;color:#c8bddf}
+#app .coursebook17 .studio17{padding:18px 22px;margin:10px 0}
+.studio17 summary,.ref17 summary{font-weight:650;cursor:pointer;line-height:1.45;padding:6px 0}
+.studio17 section,.ref17{border-top:1px solid #454055;margin:24px 0;padding:12px 0}
+.coursebook17 .original17{white-space:pre-wrap}
+.task17 aside,.criterion17{padding:16px 20px;background:#6fddbf10;border-radius:12px;border:1px solid #3a645f;margin:16px 0}
+.criterion17{display:flex;align-items:flex-start;gap:13px;cursor:pointer}
+#app .criterion17 input{flex:none;width:21px;height:21px;margin-top:4px;accent-color:#a2e1c6}
+.criterion17 b,.task17 aside b,#progress17{color:#9ee7d5}
+.coursebook17 :focus-visible{outline:3px solid #bfeadf;outline-offset:3px}
+.task17 aside{scroll-margin-top:96px}
+@media(max-width:620px){.launch17 .scene{display:none}#app .turn17,.toc17{gap:4px 12px}#app .passage17 p{font-size:18.5px}.coursebook17 .storyHead{flex-direction:column;align-items:flex-start}.coursebook17 .storyHead .scene{display:none}#app .coursebook17 .studio17{padding:12px}.coursebook17 .primary{max-width:100%;white-space:normal}.toc17 a{font-size:14px}}
