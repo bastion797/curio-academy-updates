@@ -1,13 +1,13 @@
 {
   "app": {
-    "version": "9.0.0",
-    "notes": "From Home, choose Browse courses for the 167-course library, long-form source readings, new chapters, practice, project records and exams. Refresh any offline copy in Settings.",
+    "version": "9.1.0",
+    "notes": "Open Workshops from Home for 167 specialist cases, 72 short challenges and nine interactive investigations. Chapters also offer optional topic tutorials with local Ollama. Refresh your offline copy in Settings.",
     "files": {
-      "app.js": "ec03fc5d40079c0095e6323cf9c8733c2d0e20064c3c30d183299f9c5554186b",
+      "app.js": "f5dca17fba6ea690a2a3ee96ddbfc8c343ae6d1a919e765e68625b27bf0b8bb7",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
       "boot.js": "8dfe6750f9aa4183386d00d90325fe0fd8d321ed45facebaec2af0e9ad1cdaec",
       "campus.js": "e6d1222ee8a8e05269358b140c720d4bcd0a1146468bbeb7fb528603a0438d4a",
-      "home.css": "0d44ae034e037cd777a544d232f5b8d99fbd71dc2e374aa64c9c9a1794b05b8b",
+      "home.css": "25de9b87dafacecfa2d4e49d9c0c79eaaf4001f6f2020940205305edb5b95255",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
@@ -27,7 +27,7 @@
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 9.0.0 for the expanded course library.",
+    "notes": "Install Application 9.1.0 for the latest courses and workshops.",
     "files": {}
   }
 }
