@@ -1,25 +1,26 @@
 {
   "app": {
-    "version": "1.9.0",
-    "notes": "Learning lab for 54 courses with delayed reviews, portfolios, teaching scorecards and blinded comparison groups. Includes a corrected game timing lesson and two interactive labs.",
+    "version": "3.0.0",
+    "notes": "Nine independent study programs with foundations, guided skills, Professor tools, private citations, new practical challenges and project reviews across 54 courses. Includes the 2.x teaching changes.",
     "files": {
-      "app.js": "aa40f994bb2becdaf7cc8f0c02d9881d99ec6e31aa00d374ab97f92a6555d37b",
+      "app.js": "55cbda8ba52f3b7ac17a81596e2bd8db1065e231f729a072388efb904b54a917",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
-      "boot.js": "358d1c97430ed878e24430b9eaa9177acf345aa0b5b565ec5f2c8324e9bc2128",
+      "boot.js": "1b41d19be388913184f18e46c528188a407dba8f0658b72898ad342b674017d4",
       "campus.js": "440c163c5d3fa8f8a94b7674ad89b7429ec295e4ceacc8d9fc3e326dbce403f9",
-      "home.css": "14a68dec849405615a078cc52ce40873093afd498b73f26ce7cc0395de7cd2bb",
+      "home.css": "4f4fcb152ed426f4801352623b8e2a8c8b9470a214fba0e6d9736508903bac6a",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
       "illustrated.css": "8f34417c9d6b776a591d6d49a3a883ff0d4c432222fbfb0712f2dc4b1aee552a",
       "longform.js": "984d016b961de42ddefe96f5af0deff4cfc8f6861cd4374e4c521fecdbfedb3f",
       "reader.js": "7ae033069d4b4ed9b660cf331939a9ff2dce9c6e15214ca2534dc2238e212360",
-      "curriculum.js": "4ac97d4305414e3da508e2f03611cd3b4edca8bcf702a6c09c01f857fc81ef63"
+      "curriculum.js": "6962c4eba242427dfe167e9c178879584bef4148cd8cbfc23691738bb4ff58bf",
+      "prof.js": "3f104b79ff5cb03db2e65c8a3039bf3fb7c8342d09547771f89e3fe11152365c"
     }
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 1.9.0 to receive the teaching and navigation changes.",
+    "notes": "Install Application 3.0.0 to receive the teaching and navigation changes.",
     "files": {}
   }
 }
