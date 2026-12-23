@@ -23,8 +23,8 @@ function scope(){
   return {name,topic,i:null,j:null,n:null,elective:+a,key:'elective.'+(+a)}
  }
  let i=null,j=null,n=null,term=null
- if(['study30','session30','proof30','show30','lab19','book17','peer18','course','lesson','reading','chapter','unit','project','review','exam'].includes(p))i=+a
- if(['lesson','reading','proof30'].includes(p))j=+b
+ if(['coach31','study30','session30','proof30','show30','lab19','book17','peer18','course','lesson','reading','chapter','unit','project','review','exam'].includes(p))i=+a
+ if(['coach31','lesson','reading','proof30'].includes(p))j=+b
  if(['chapter','project','show30'].includes(p))n=+b
  if(p==='glossary'&&a==='course'){i=+b;n=+c}
  if(p==='term'){term=lexById.get(a);i=term?.i;j=term?.j}
@@ -128,6 +128,8 @@ function lessons(){
  return {i,j,n,name,body,match:fold(body),head:fold(name+' '+a+' '+d),id:hashLink(i,j)}
  }))
  courses.forEach((c,i)=>{
+ const supplemental=Campus30.extract31(i)
+ if(supplemental)catalog.push({i,j:null,n:null,name:c.title+' · Case study',body:supplemental,match:fold(supplemental),head:fold(c.title+' · Case study'),id:'#study30/'+i+'/8'})
  const body=Campus30.chapterExtract(i),name=c.title+' · First principles'
  catalog.push({i,j:null,n:null,name,body,match:fold(body),head:fold(name),id:'#study30/'+i+'/1'})
  })
