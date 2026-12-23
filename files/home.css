@@ -999,3 +999,103 @@ body:has(#caFinder[open]){overflow:hidden}
 .nine .invest91[hidden],.nine .labShelf91 a[hidden]{display:none!important}
 .nine #investShelf91>.n9box{max-width:100%}
 .nine .caseIntro91 h1{font-size:clamp(25px,3vw,36px)}
+
+
+/* Curio 10 · learning desk */
+#launch9 .home10,.title10{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+#launch9 .home10{margin:0 0 17px;padding:0 0 16px;border-bottom:1px solid var(--edge)}
+#launch9 .home10 .n9line{margin:0;gap:8px}
+.home10 strong,.home10 small,.boxLink10 strong,.boxLink10 small,.node10 strong{display:block}
+.home10 strong{font:700 23px/1.2 Georgia,serif}
+.home10 small,.boxLink10 small{color:var(--dim);margin-top:5px;font-size:14px}
+.ten10{max-width:975px}
+.ten10 :is(button,a,input,textarea,select,summary){scroll-margin:110px 0 30px}
+.ten10 .title10{margin:32px 0 24px;align-items:flex-end}
+.title10>div{flex:1 1 440px}
+.title10 label{flex:0 1 300px}
+.ten10 .title10 h1{font-size:clamp(28px,4.5vw,43px)}
+.ten10 .rail10,.ten10 .mode10{display:flex;align-items:stretch;flex-wrap:wrap;gap:5px;margin:17px 0}
+.ten10 .rail10{padding:4px;border-radius:13px;border:1px solid var(--edge);background:#19192c}
+.ten10 .rail10 a,.ten10 .mode10 button{flex:1 1 auto;display:grid;place-items:center;text-align:center;border-radius:9px;min-height:42px;font:600 14px/1.3 system-ui;text-decoration:none;padding:9px;color:var(--dim)}
+.ten10 .mode10 button{background:none}
+.ten10 .rail10 a:hover,.ten10 .mode10 button:hover,.termGrid10 a:hover{background:#2b2941;color:#fff}
+.ten10 .rail10 a[aria-current],.ten10 .mode10 button[aria-pressed=true],.termGrid10 a[aria-current],.node10:nth-child(2){background:#363054;color:#ece4ff;box-shadow:inset 0 0 0 1px #ad9fd8}
+.ten10 .mode10 button[aria-pressed=true]{background:#9fe1cb;color:#122424;box-shadow:none}
+.ten10 .t10block,.count10>div,.boxLink10,.termGrid10 a,.node10{border:1px solid var(--edge);background:#1b1b2e;border-radius:16px;margin:16px 0;padding:clamp(16px,3vw,30px)}
+.t10block>h2{margin:10px 0;font-size:clamp(23px,3.2vw,30px);white-space:pre-line}
+.t10block>.qtext,.ten10 .n9box>.qtext{font-size:17px;line-height:1.8;max-width:78ch}
+.ten10 .qtext{overflow-wrap:anywhere}
+.ten10 .t10block.focus10{background:radial-gradient(ellipse at top right,#413a6c,transparent 85%),#211e3c}
+.ten10 .n9note{padding:14px 19px;border-radius:10px;background:#242238}
+.ten10 .n9note .n9cap{color:#b4eada}
+.ten10 .n9note p{margin:5px 0}
+.t10block:has(+.t10block){margin-bottom:12px}
+.pair10,.tree10,.branches10,.count10,.termGrid10{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:15px 0}
+.pair10>.t10block,.pair10>.n9note{margin:0}
+.tree10,.branches10{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ten10 .termGrid10,.count10{grid-template-columns:repeat(4,minmax(0,1fr))}
+.count10>div,.termGrid10 a,.node10,.boxLink10{padding:15px;margin:0;font-size:14px;line-height:1.45}
+.count10>div{color:var(--dim);border-top:2px solid #524977}
+.count10 strong{font:700 29px/1.15 Georgia,serif;color:var(--ink);display:block}
+.ten10 .termGrid10 a,.ten10 .boxLink10,.ten10 a.node10{display:block;text-decoration:none;color:var(--ink);background-color:#26243a}
+.termGrid10 small{display:block;color:var(--mint);margin-bottom:5px}
+.ten10 .boxLink10:hover,.ten10 .node10:hover,.ten10 .termGrid10 a:hover{border-color:var(--mint)}
+.boxLink10 strong,.node10 strong{font:700 19px/1.3 Georgia,serif;margin:7px 0}
+.tree10{position:relative;background:linear-gradient(#9183cd,#9183cd) center / 95% 2px no-repeat}
+.tree10 .node10{background-color:#201f32}
+.band10,.ck10{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag10{display:inline-block;border-radius:7px;padding:5px 10px;color:#e0d3ff;background:#353054;font:600 13px/1.3 system-ui;margin:4px 0}
+.ok10{color:#a9f1d6;background:#1d443e}
+.ten10 .ck10{font-size:15px;margin:12px 0;align-items:flex-start;flex-wrap:nowrap}
+.ck10 input{flex:0 0 auto;accent-color:#ac8fed;min-width:17px;width:17px;height:17px}
+.ten10 input[type=search]{background:#151524;border-radius:10px;border:1px solid var(--edge);color:var(--ink);padding:12px;width:100%;font-size:16px}
+.ten10 .n9pick select{max-width:100%;width:100%}
+.think10{padding:12px 0;border-bottom:1px solid var(--edge)}
+.t10svg,.ten10 svg{width:100%;display:block;max-width:100%}
+.t10svg{max-height:170px}
+.table10{overflow:auto;margin:16px 0}
+.table10 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.table10 th,.table10 td{padding:8px 12px;text-align:left;border:1px solid #464361;white-space:nowrap}
+.table10 th{color:#94e1c5;background:#232338}
+.ten10 #program10{font-family:monospace;line-height:1.55}
+#draw10{width:100%;max-width:395px;display:grid;grid-template-columns:repeat(16,1fr);gap:1px;background:#494763;touch-action:none;user-select:none}
+.ten10 #draw10 button{display:block;aspect-ratio:1;min-height:0;height:auto;width:100%;padding:0;border:0;border-radius:0}
+#draw10 button:focus-visible{outline-offset:0;z-index:1}
+.ink10{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 20px}
+.ten10 .ink10 button{padding:0;min-height:31px;width:31px;border-radius:50%}
+.ink10 button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+#preview10{width:100px}
+.slide10{display:block;margin:8px 0}
+.slide10 output{color:var(--mint);font-weight:bold;margin-left:12px}
+.slide10 input{width:100%;accent-color:#bca4f7}
+@media(max-width:730px){
+ .pair10,.tree10,.branches10{grid-template-columns:1fr}
+ .ten10 .termGrid10,.count10{grid-template-columns:1fr 1fr;gap:8px}
+ .tree10{background-size:2px 95%}
+ .ten10 .rail10 a,.ten10 .mode10 button{font-size:13px;padding:6px 8px;min-height:40px}
+ .ten10 .title10{margin:18px 0 14px;gap:8px}
+ .title10 label{flex:auto;width:100%}
+ .ten10 .t10block{padding:15px}
+ .count10>div,.termGrid10 a{padding:11px}
+ #launch9 .home10{gap:12px}
+ #launch9 .home10 .n9line a{font-size:13px;padding:9px 11px}
+}
+
+.ten10 .clue10{background:#a4ead3;color:#191b2a;border-radius:3px;padding:2px}
+
+#launch9 .quick9 a span{min-width:2.3ch;flex-shrink:0;white-space:nowrap;overflow-wrap:normal;text-align:right}
+.onSmall10{display:none}
+@media(max-width:690px){
+ .ten10 .onSmall10{display:block}
+ .ten10 .expand10:not(.navShown10),.ten10 .mode10{display:none}
+ .ten10 .onSmall10 .n9line{flex-wrap:nowrap;margin:6px 0;gap:5px}
+ .ten10 .onSmall10 .n9line :is(button,a){padding:8px 9px;font-size:13px;flex:auto;text-align:center}
+ .ten10 .title10{margin:16px 0 7px;gap:4px}
+ .ten10 .title10 h1{font-size:25px;margin-bottom:6px}
+ .ten10 .title10 label,.ten10 .onSmall10 label{display:flex;gap:8px;align-items:center;white-space:nowrap;margin:3px 0;font-size:13px}
+ .ten10 .title10 select,.ten10 .onSmall10 select{min-width:0;width:100%;margin:0;flex:1 1 0;min-height:43px;font-size:14px;text-overflow:ellipsis;padding:7px}
+ .ten10 .tree10 .node10:nth-child(2){order:-1}
+ .ten10 .tree10{gap:8px}
+ .ten10 .t10block{scroll-margin-top:110px}
+}
+
