@@ -1,13 +1,13 @@
 {
   "app": {
-    "version": "6.1.0",
-    "notes": "Open practice adds a field assignment to every course. Submit your own work, adapt to a changed brief and compare both responses. All lessons and electives now have a written mode with optional offline reader feedback.",
+    "version": "8.0.0",
+    "notes": "Classroom brings together readings, labs, seminars, project weeks, exams and scheduled recall. Pick your narrator under More \u2192 Reading voice. Includes the 6.2 through 8.0 study changes in one update.",
     "files": {
-      "app.js": "ed972133e9160d9921d274c0b5630052bad89a22951b477b2053fad98f76fdd8",
+      "app.js": "f70f212c41c62dde95434c369c720446c898699a3dfab559dfb19d088ae5bf1f",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
       "boot.js": "1b41d19be388913184f18e46c528188a407dba8f0658b72898ad342b674017d4",
-      "campus.js": "440c163c5d3fa8f8a94b7674ad89b7429ec295e4ceacc8d9fc3e326dbce403f9",
-      "home.css": "7aae535b28e16ad78f30f39a1f8d33687904470c29d2550656dfde1cfcc35aa7",
+      "campus.js": "80e3dc9450d80fdf8f67dda5f51ad0fcd2c862d22842817b04ee31d642791657",
+      "home.css": "b1312624a73e0a33c6f7bd0b777ac66933bdf6e857c8ea5a4d73f97556e40ed0",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
@@ -15,12 +15,13 @@
       "longform.js": "984d016b961de42ddefe96f5af0deff4cfc8f6861cd4374e4c521fecdbfedb3f",
       "reader.js": "7ae033069d4b4ed9b660cf331939a9ff2dce9c6e15214ca2534dc2238e212360",
       "curriculum.js": "1c99b577a8ff65ccbe2fd9fcdd1fcadc756146792346c28b6a549594db54929f",
-      "prof.js": "6c0011b6369f3853b3a325f5c2288a5427d0b7771ce718f1bb944185aaad845a"
+      "prof.js": "3387e41c2ce615dbcc3ff1cc3a154381b1c2ed29c273c571856e2fb31095fc27",
+      "labs.js": "38210c7445d3fa92b95272ec1944fc15673fe1c3dd93e267ff71a2d076aa2133"
     }
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 6.1.0 for Open practice.",
+    "notes": "Install Application 8.0.0 for Classroom and new practice materials.",
     "files": {}
   }
 }
