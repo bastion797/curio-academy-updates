@@ -1,13 +1,13 @@
 {
   "app": {
-    "version": "6.0.0",
-    "notes": "Guided study adds a pair of cases, an interactive figure and a field notebook to every lesson. Try new coding exercises, practice an oral defense and plan eight terms of study.",
+    "version": "6.1.0",
+    "notes": "Open practice adds a field assignment to every course. Submit your own work, adapt to a changed brief and compare both responses. All lessons and electives now have a written mode with optional offline reader feedback.",
     "files": {
-      "app.js": "a58447bb83c25101beaec4ec7a0fef04ffb9df8608796bc803d8886816639d63",
+      "app.js": "ed972133e9160d9921d274c0b5630052bad89a22951b477b2053fad98f76fdd8",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
       "boot.js": "1b41d19be388913184f18e46c528188a407dba8f0658b72898ad342b674017d4",
       "campus.js": "440c163c5d3fa8f8a94b7674ad89b7429ec295e4ceacc8d9fc3e326dbce403f9",
-      "home.css": "79cb82aa951eb171af7457feacf412d8722aaaec1c4bffec5d5036e4587f6858",
+      "home.css": "7aae535b28e16ad78f30f39a1f8d33687904470c29d2550656dfde1cfcc35aa7",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
@@ -20,7 +20,7 @@
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 6.0.0 to use the new lessons and study tools.",
+    "notes": "Install Application 6.1.0 for Open practice.",
     "files": {}
   }
 }
