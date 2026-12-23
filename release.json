@@ -1,13 +1,13 @@
 {
   "app": {
-    "version": "5.1.0",
-    "notes": "All 699 lessons have a new worked example, a prediction to make, and an explanation to compare with your first attempt. Choose Revisit to find an example later in Skill checks.",
+    "version": "6.0.0",
+    "notes": "Guided study adds a pair of cases, an interactive figure and a field notebook to every lesson. Try new coding exercises, practice an oral defense and plan eight terms of study.",
     "files": {
-      "app.js": "343c03014bc3be558c5fcd981c9d17f0e594b008694dddd223aa092547c46e60",
+      "app.js": "a58447bb83c25101beaec4ec7a0fef04ffb9df8608796bc803d8886816639d63",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
       "boot.js": "1b41d19be388913184f18e46c528188a407dba8f0658b72898ad342b674017d4",
       "campus.js": "440c163c5d3fa8f8a94b7674ad89b7429ec295e4ceacc8d9fc3e326dbce403f9",
-      "home.css": "c3fdb0aff887f4938f5d17b8f29cc4adf2c1f484e66237615d9b52a7b786ff99",
+      "home.css": "79cb82aa951eb171af7457feacf412d8722aaaec1c4bffec5d5036e4587f6858",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
@@ -15,12 +15,12 @@
       "longform.js": "984d016b961de42ddefe96f5af0deff4cfc8f6861cd4374e4c521fecdbfedb3f",
       "reader.js": "7ae033069d4b4ed9b660cf331939a9ff2dce9c6e15214ca2534dc2238e212360",
       "curriculum.js": "1c99b577a8ff65ccbe2fd9fcdd1fcadc756146792346c28b6a549594db54929f",
-      "prof.js": "46d4506595a1e54175c7ac9ff3faa2674af3b3612d237d1a8fb0d3fca09b9b0c"
+      "prof.js": "6c0011b6369f3853b3a325f5c2288a5427d0b7771ce718f1bb944185aaad845a"
     }
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 5.1.0 for the revised lessons and examples.",
+    "notes": "Install Application 6.0.0 to use the new lessons and study tools.",
     "files": {}
   }
 }
