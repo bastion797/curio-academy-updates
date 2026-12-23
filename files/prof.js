@@ -23,8 +23,8 @@ function scope(){
   return {name,topic,i:null,j:null,n:null,elective:+a,key:'elective.'+(+a)}
  }
  let i=null,j=null,n=null,term=null
- if(['path40','desk40','studio40','trial40','oral40','degree40','coach31','study30','session30','proof30','show30','lab19','book17','peer18','course','lesson','reading','chapter','unit','project','review','exam'].includes(p))i=+a
- if(['oral40','coach31','lesson','reading','proof30'].includes(p))j=+b
+ if(['room60','practice60','lab60','research60','major60','study60','path40','desk40','studio40','trial40','oral40','degree40','coach31','study30','session30','proof30','show30','lab19','book17','peer18','course','lesson','reading','chapter','unit','project','review','exam'].includes(p))i=+a
+ if(['room60','practice60','lab60','research60','major60','study60','oral40','coach31','lesson','reading','proof30'].includes(p))j=+b
  if(['chapter','project','show30'].includes(p))n=+b
  if(p==='glossary'&&a==='course'){i=+b;n=+c}
  if(p==='term'){term=lexById.get(a);i=term?.i;j=term?.j}
