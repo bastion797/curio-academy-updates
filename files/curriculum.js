@@ -543,6 +543,7 @@ function program(i){
 
 
 const qNumbers=[0,1,2]
+for(const [i,text] of Object.entries({"0":"Clear the held-key state as soon as focus is lost.","20":"For agreement, use approximate 95% limits with a multiplier of 1.96.","26":"Sample on the integer millisecond marks, starting at zero. A change exactly on a mark is visible to that sample. Measure elapsed time from the first sample in a steady run.","43":"Apply both versions of the smoothing pass to the corrected first column.","52":"Report the x coordinate of the first center. The common transverse position can be any row that leaves sufficient material."}))cases[i][1]+=" "+text
 function caseReport(i,d){
  const data=cases[i]
  return [data[0],data[1],...qNumbers.flatMap(h=>[data[2+h*2],'First attempt',d['a'+h]||'',...(d.submitted?['Model',data[3+h*2],'Self-assessed score',d['m'+h]!==undefined&&d['m'+h]!==''?d['m'+h]+' / 2':'Unscored','Revised answer',d['r'+h]||'']:[])])].join('\n\n')

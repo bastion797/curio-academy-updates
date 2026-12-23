@@ -652,3 +652,25 @@ body:has(#caFinder[open]){overflow:hidden}
  .cs40studio .st-report,.cs40studio .st-fact,.cs40studio .st-line{padding:12px}
 }
 
+
+.u40 .grid50,.metrics50,.trail50,.pre50,.prompt50,.repair50{margin:18px 0;overflow-wrap:anywhere}
+.grid50>div,.predict50{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #3b3656;min-width:0}
+.grid50 small{display:block;color:#c1bed5}
+.grid50 b{white-space:nowrap;color:#86e6cf;font-size:1.1em}
+.metrics50{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.metrics50>div{display:grid;gap:4px;padding:clamp(10px,1.5vw,22px);background:linear-gradient(120deg,#222039,#1a1b2e);border:1px solid #403958;border-radius:16px;font-size:clamp(13px,1.3vw,16px);color:#ddd9ef}
+.metrics50 strong{font:700 32px Georgia,serif;color:#a2e8dc}
+.trail50{display:flex;flex-wrap:wrap;gap:8px 18px;line-height:1.5;color:#bcb6ce;font-size:14px}
+.trail50 .now{color:#fff;font-weight:700;border-bottom:2px solid #bf9ef2}.trail50 .past{color:#8ddac7}
+.u40 .eval50,.prompt50,.repair50{border-radius:14px;border:1px solid #4e4568;padding:clamp(14px,2.8vw,24px);background:#211f35;margin:16px 0}
+.pre50 .repair50{border-left:4px solid #7adbc3;background:#182b32}
+.u40 .word50{border-bottom:1px solid #434057;margin:12px 0;padding:10px 0}
+.word50>a{color:#a8e8d9;text-decoration:underline}.word50>a:last-child{font-size:14px;color:#d6c2ff}
+#panel40 .predict50 select{flex:0 0 140px;width:140px}#info50{min-height:1.5em;color:#b0e8da}
+#runner50,#target50,#choice50,#size50,#self50,#panel40 select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.u40 button:disabled{opacity:.55;cursor:default}
+#panel40 .eval50 .qtext{white-space:pre-wrap}
+@media(max-width:550px){.predict50{display:block}.trail50{gap:8px 12px}.qcampus .pre50 summary{overflow-wrap:anywhere}.u40 .qrow .qstat{white-space:normal;max-width:40%}}
+#source50 mark{border-radius:3px;color:#fbf7ff;background:#523e7c;padding:1px 2px;box-decoration-break:clone}#source50{scroll-margin-top:110px}
+.prep50{margin:12px 0 18px;line-height:1.55}.prep50 .qbox{padding:10px 14px;border-radius:10px;border:1px solid #44435d;background:#1c1d30}.prep50 summary{cursor:pointer;font-weight:650;color:#c4b7ef}.prep50 .qrow{color:#a4e7ce}.prep50 small,.prep50 .qstat{display:block}.prep50 .qtag{font-size:13px;color:#97ddd2;font-weight:bold;margin-top:12px}.prep50 .note31{border-left:3px solid #89ddc5;padding:0 14px}
+#comparison50{scroll-margin-top:140px;margin-top:2em}#comparison50 .qtag{font-size:20px;color:#83e8c7}

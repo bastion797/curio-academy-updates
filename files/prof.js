@@ -710,6 +710,7 @@ document.addEventListener('keydown',e=>{
 })
 let chosen='',selectionTimer
 function offer(){
+ if(!drawer.hidden){bubble.hidden=true;return}
  const sel=window.getSelection()
  if(!sel||!sel.rangeCount||sel.isCollapsed||!document.getElementById('app')?.contains(sel.getRangeAt(0).commonAncestorContainer)||/TEXTAREA|INPUT/.test(document.activeElement.tagName)){bubble.hidden=true;return}
  const str=sel.toString().trim()
