@@ -674,3 +674,23 @@ body:has(#caFinder[open]){overflow:hidden}
 #source50 mark{border-radius:3px;color:#fbf7ff;background:#523e7c;padding:1px 2px;box-decoration-break:clone}#source50{scroll-margin-top:110px}
 .prep50{margin:12px 0 18px;line-height:1.55}.prep50 .qbox{padding:10px 14px;border-radius:10px;border:1px solid #44435d;background:#1c1d30}.prep50 summary{cursor:pointer;font-weight:650;color:#c4b7ef}.prep50 .qrow{color:#a4e7ce}.prep50 small,.prep50 .qstat{display:block}.prep50 .qtag{font-size:13px;color:#97ddd2;font-weight:bold;margin-top:12px}.prep50 .note31{border-left:3px solid #89ddc5;padding:0 14px}
 #comparison50{scroll-margin-top:140px;margin-top:2em}#comparison50 .qtag{font-size:20px;color:#83e8c7}
+
+.lesson51{margin:1.3rem auto;border:1px solid #544578;border-radius:17px;overflow:hidden;background:#1c1a30;overflow-wrap:anywhere;color:#f6f4ff;text-align:left;font:normal 1rem/1.62 system-ui,sans-serif;max-width:100%;width:100%;scroll-margin-top:100px}
+.lesson51 .start51,.lesson51 .try51{padding:clamp(16px,3.1vw,30px);background:linear-gradient(125deg,#23243d,#241e39)}
+.lesson51 .try51{background:#16292f;border-top:1px solid #39575e}
+.lesson51 h3{font:700 clamp(1.3rem,2.5vw,1.6rem)/1.3 Georgia,serif;color:#fff;margin:.45rem 0}
+.lesson51 .qtag{font:700 .75rem/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#d6baff}
+.lesson51 .try51 .qtag{color:#8ce2cb}
+.lesson51 p.qtext,.longform .lesson51 p.qtext{color:#f1f0fd;white-space:pre-line;margin:.6rem 0 0;font:inherit;line-height:1.68}
+.lesson51 label{display:block;font-size:.93rem;margin:1rem 0 .4rem;font-weight:640;color:#f4fbff}
+.lesson51 textarea{display:block;width:100%;min-height:84px;min-width:0;background:#0e1d26;color:#fff;border-radius:10px;border:1px solid #5a8285;padding:12px;margin-bottom:12px;font:1rem/1.5 system-ui,sans-serif;resize:vertical;box-sizing:border-box}
+.lesson51 textarea::placeholder{color:#bbccd4}
+.lesson51 button{background:#2a4549;border:1px solid #65958f;border-radius:10px;min-height:44px;color:#e2fdf6;padding:10px 15px;font:650 .95rem/1.35 system-ui,sans-serif;cursor:pointer}
+.lesson51 button:hover{border-color:#b8fce8}
+.lesson51 #compare51,.lesson51 button[aria-pressed=true]{background:#a5efd6;color:#102927}
+.lesson51 .bar51{display:flex;gap:.55rem;flex-wrap:wrap}
+.lesson51 .note51,.lesson51 #worked51{margin:1rem 0 0;padding:1rem;background:#0d1f28;border-radius:11px}
+.lesson51 #worked51{background:#1d353a;border-left:3px solid #76d5b6}
+.lesson51 :focus-visible{outline:3px solid #f1d49d;outline-offset:3px}
+.lesson51 #saved51:not(:empty){font-size:.87rem;margin-top:.7rem;color:#bdeadd}
+.lesson51 .cite51 a{color:#a8efdb;text-decoration:underline}.lesson51 .cite51{font-size:.95rem;line-height:1.6}
