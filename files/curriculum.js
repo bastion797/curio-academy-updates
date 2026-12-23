@@ -713,7 +713,7 @@ function invite18(page,i,j){
  if(!page||page==='home')document.querySelector('.road15')?.insertAdjacentHTML('beforeend',link('atlas18','Seminars & capstones →','action'))
  if(!lessons18[i])return
  const a=s.peer18?.[i],k=plan18(i)
- const call=link(path18(i,a?.last||0),(a?'Resume seminar':'Peer seminar')+' · '+clean(lessons18[i][0][0])+' →','go18')
+ const call=link(path18(i,a?.last||0),(a?'Resume seminar':'Advanced peer seminar')+' · '+clean(lessons18[i][0][0])+' →','go18')
  if(page==='course')document.querySelector('#app .launch17')?.insertAdjacentHTML('afterend',call)
  if(page==='program'||page==='case14'||page==='book17'&&j===4)document.querySelector('#app .storyHead')?.insertAdjacentHTML('afterend',call+link('cap18/'+k,'Capstone · '+clean(tracks18[k][1]),'go18'))
 }
@@ -986,7 +986,7 @@ function invite19(page,i,j){
  if(page==='atlas18')document.querySelector('#app h1')?.insertAdjacentHTML('afterend',link('lab19','Learning lab · Reviews and teaching evidence →','go18'))
  if(!lessons18[i])return
  if(page==='course'){
-  document.querySelector('#app .launch17')?.insertAdjacentHTML('afterend',jump19(i,0,'Learning lab · Test what sticks →','go18'))
+  document.querySelector('#app .launch17')?.insertAdjacentHTML('afterend',jump19(i,0,'Advanced seminar · Test what sticks →','go18'))
  }
  if(page==='lesson'||page==='reading'){
   document.querySelector('#app .entry17')?.insertAdjacentHTML('afterend',fixes19(i,j))
@@ -1034,15 +1034,16 @@ function library19(){
  const rows=courses.map((c,i)=>({i,n:title(i),opened:!!(s.peer18?.[i]?.first0||s.lab19?.[i]?.work3||s.lab19?.[i]?.cohorts?.length)})).sort((a,b)=>Number(b.opened)-Number(a.opened)||a.n.localeCompare(b.n))
  $('app').innerHTML='<article class="lab19 form19 skipLex"><div class=trail>'+link('home','← Explore')+'</div><div class=hero19><div class=tag>Curio Academy · Study & review</div><h1>Learning lab</h1><p>Find out what you can do on your own. Try a case, study the part that tripped you up, then use it in a new situation.</p><div class=bar19>'+jump19(0,6,'Play the timing lab','primary')+jump19(0,7,'Try an invented world')+'</div></div>'+
  (list?card19(today.length?today.length+' reviews due':'Your next reviews',list+(due.length>7?'<p>Showing the next seven. Each course has its full schedule.</p>':'')):'')+
- '<section class=box19><h2>Choose a course</h2><p>Start in My path. For an instructor-led comparison, open Study groups inside the course.</p><input id=search19 type=search placeholder="Find a course" aria-label="Find a course"><small id=hits19 role=status></small><div class=tiles19>'+
- rows.map(({i,opened})=>jump19(i,0,'<b>'+safe(title(i))+'</b><small>'+(today.find(t=>t.i===i)?'Review due':opened?'Continue':'Start here')+' →</small>','tile19')).join('')+'</div></section>'+benchmarks18()+'</article>'
+ '<section class=box19><h2>Choose a course</h2><p>New courses open at the foundations. Return to a seminar you have started or use Instructor tools for comparisons.</p><input id=search19 type=search placeholder="Find a course" aria-label="Find a course"><small id=hits19 role=status></small><div class=tiles19>'+
+ rows.map(({i,opened})=>link(opened?path19(i,0):'study30/'+i+'/0','<b>'+safe(title(i))+'</b><small>'+(today.find(t=>t.i===i)?'Review due':opened?'Continue':'Start here')+' →</small>','tile19')).join('')+'</div></section>'+benchmarks18()+'</article>'
  $('search19').oninput=()=>{let hits=0;document.querySelectorAll('.tile19').forEach((el,n)=>{el.hidden=!rows[n].n.toLowerCase().includes($('search19').value.trim().toLowerCase());if(!el.hidden)hits++});$('hits19').textContent=hits+' courses'}
 }
 function journey19(root,i,a,x){
  const l=lessons18[i],both=x.first0&&x.first1
  const items=[['First attempt','Try a short problem with your notes closed.',path18(i,0),x.first0],['Peer lesson',l[0][0],path18(i,1),x.saw],['Transfer exam','Apply your reasoning to a different case.',path18(i,2),x.first1],['Compare','Review both first answers and the worked examples.',path18(i,3),x.revision],['Catch an error & teach it back','Explain the hidden assumption to a beginner.',path19(i,1),a.work3?.first&&a.work4?.first],['Independent work','Build, defend and revise a project.',path19(i,2),a.revised],['Teaching scorecard','Check your evidence and plan the next revision.',path19(i,3),false]]
- root.innerHTML=scene(i,'Learning lab · '+safe(title(i)),'Can you use it on your own?')+
+ root.innerHTML=scene(i,'Advanced seminar · '+safe(title(i)),'Can you use it on your own?')+
  '<div class="bar19 lead19">'+link('course/'+i,'Course map')+link(bPath17(i),'Course book')+(!i?jump19(0,6,'Play the timing lab'):'')+jump19(i,7,'Invented world')+'</div>'+
+ card19('New to this subject?',link('study30/'+i+'/0','Start with the foundation chapter →','primary')+'<p>The tasks below assess the advanced seminar only.</p>')+
  card19('From first try to independent work','<p>Start with the seminar for a single skill. Use the full course and projects for broader evidence. Each mark here records an activity, never a passing grade.</p>'+items.map(([t,d,h,done],n)=>link(h,'<span class=bubble19>'+(done?'✓':n+1)+'</span><span><b>'+t+'</b><small>'+clean(d)+'</small></span><span>→</span>','step19'+(done?' done19':''))).join(''))+
  card19('Reviews over time',timeline19(i,a,x))+
  '<details class=box19><summary>How to evaluate the teaching</summary><p>A first attempt can show what you already knew. Independent work, transfer to new situations and later recall provide different evidence. Your personal scorecard is descriptive. Use randomized Study groups to compare teaching versions.</p>'+jump19(i,4,'Compare lessons →')+'</details>'
@@ -1217,17 +1218,17 @@ function commitGrade19(trial,values,reason,who){
 }
 function newTrial19(root,i,a){
  const plan=a.plan??={}
- const qkeys=['qa19','qb19','r119','r219'],d=[...qkeys,'mode19','design19','size19','mins19','institution','university','supplement','tutor','custom19','notes19']
+ const qkeys=['qa19','qb19','r119','r219'],d=[...qkeys,'foundation30','mode19','design19','size19','mins19','institution','university','supplement','tutor','custom19','notes19']
  root.innerHTML=scene(i,safe(title(i)),'Compare teaching methods')+
  '<p>Run one course study at a time. Volunteer learners take turns on this device. AI trials use separate local requests. Results stay separate from your own record.</p>'+
  card19('Choose a comparison',sel19('mode19','Who will participate?',[['human','People · local sessions'],['ai','AI simulation · local Ollama']])+sel19('design19','Conditions',[['BC','Original and revised'],['CD','Revised with and without tutoring'],['ABCD','All Curio conditions + no instruction'],['ABCDE','All five including university material']])+sel19('size19','Learners per condition',[['2','2 · feasibility pilot'],['4','4'],['10','10'],['20','20']])+sel19('mins19','Equal study time for people',[[3,'3 minutes'],[5,'5 minutes'],[10,'10 minutes'],[20,'20 minutes']])+'<p class=sub19>Assignments are randomized in pairs within each condition so both form orders are represented. The study timer measures elapsed time. AI receives the same response budget per request. Tiny groups are for testing the design.</p>')+
- card19('Prepare instruction','<p>Original uses the 1.8 seminar reading. Revised includes the worked practice, the current reading and any local seminar corrections. The tutoring group also gets the peer note. For Game Development the original reading has a known timing error. Debrief everyone with the corrected reading after the study. No instruction gives an equal break.</p>'+
+ card19('Prepare instruction',flag19('foundation30','Compare beginner readings instead of the advanced seminar')+'<p id=base30 hidden>Learning goal · '+clean(Campus30.studyText(i,'goal'))+'</p><p id=short30 hidden>The comparison group receives the prerequisite, bridge and first section. The full group gets the complete chapter and three worked cases. Write two matched problems independently before assigning. Use the same criteria for both. The shorter reading changes the amount of material, so interpret the comparison accordingly.</p><p id=seminar30>Original uses the 1.8 seminar reading. Revised includes the worked practice, the current reading and any local seminar corrections. The tutoring group also gets the peer note. For Game Development the original reading has a known timing error. Debrief everyone with the corrected reading after the study. No instruction gives an equal break.</p>'+
  field19('supplement','Additional revision (optional)','A professor can add a worked example here.',3500)+
  '<div id=tutorbox19>'+field19('tutor','Returning learner’s teaching note','Give an analogy, a different example and a question. Exclude exam answers.',3500)+'<p>Use a note written before seeing either test. The teaching author should know the learning goal only.</p></div>'+
  '<div id=unibox19>'+field19('institution','University, course and source link','Use an assigned reading that covers the same objective.')+field19('university','Permitted reading or original excerpt summary','Use a comparable length. This app does not fetch or verify the source.',8000)+links(i)+'</div>')+
  card19('Keep exam writing independent','<p>By default the bank uses the two seminar cases. Recruit people who have never seen them or ask a different examiner for a matched pair. Give the instructor only the goal. Do not include identifying or confidential information.</p>'+flag19('custom19','Use a separate examiner’s questions')+'<div id=exbox19>'+qkeys.map((k,n)=>field19(k,['Form A','Form B','Criterion one for both','Criterion two for both'][n])).join('')+'</div>'+field19('notes19','Study plan','Prior experience allowed, outcome of interest and how you will handle differences in study time.')+'<p id=setup19></p>'+button19('create19','Lock materials & assign groups','primary')+err19())+
  faculty19()+jump19(i,4,'Return to studies')
- const toggle=()=>{$('exbox19').hidden=!plan.custom19;$('tutorbox19').hidden=!plan.design19.includes('D');$('unibox19').hidden=!plan.design19.includes('E');$('setup19').textContent=(plan.mode19==='ai'?'AI simulation':'In-person comparison')+' · '+(plan.design19.length*Number(plan.size19))+' sessions. No requests will run until you start.'}
+ const toggle=()=>{const active=!!plan.foundation30; $('base30').hidden=$('short30').hidden=!active;$('seminar30').hidden=active;$('custom19').disabled=active;$('custom19').checked=active||!!plan.custom19;$('exbox19').hidden=!active&&!plan.custom19;$('tutorbox19').hidden=!plan.design19.includes('D');$('unibox19').hidden=!plan.design19.includes('E');$('setup19').textContent=(plan.mode19==='ai'?'AI simulation':'In-person comparison')+' · '+(plan.design19.length*Number(plan.size19))+' sessions. No requests will run until you start.'}
  plan.design19||='BC';plan.mode19||='human';plan.mins19||='5';plan.size19||='2'
  bind19(plan,d,toggle);toggle();bindFaculty19(i,plan)
  $('create19').onclick=()=>{
@@ -1235,9 +1236,13 @@ function newTrial19(root,i,a){
   if(!design||!plan.mode19||!plan.size19||!plan.mins19)return issue19('Select the conditions, time, learner type and group size.')
   if(design.includes('D')&&!filled19(plan.tutor))return issue19('Provide a returning learner’s note or use a design without tutoring.',$('tutor'))
   if(design.includes('E')&&(!filled19(plan.institution)||!filled19(plan.university)))return issue19('Supply the institution, source and reading for the university group.',$('institution'))
-  if(plan.custom19&&(!qkeys.every(k=>filled19(plan[k]))||plan.qa19.trim()===plan.qb19.trim()))return issue19('Supply distinct cases and both criteria.',$('qa19'))
+  if((plan.foundation30||plan.custom19)&&(!qkeys.every(k=>filled19(plan[k]))||plan.qa19.trim()===plan.qb19.trim()))return issue19('Supply distinct cases and both criteria.',$('qa19'))
   const l=lessons18[i]
   const st={time:Date.now(),type:plan.mode19,design,minutes:Number(plan.mins19),rows:shuffled19(design,Number(plan.size19)),cursor:0,notes:plan.notes19||'',before:lessonText19(i===0?legacy19:l),revised:[lessonText19(l),...l[4],...amendments19(i,'peer').map(g=>g.patch),plan.supplement].filter(Boolean).join('\n\n'),coach:plan.tutor||'',institution:plan.institution||'',university:plan.university||'',ex:plan.custom19?[plan.qa19,'',plan.qb19,'',plan.r119,plan.r219]:exams18[i].slice(),custom:!!plan.custom19}
+  if(plan.foundation30){
+    st.before=Campus30.studyText(i,'base');st.revised=[Campus30.studyText(i),plan.supplement].filter(Boolean).join('\n\n')
+    st.ex=[plan.qa19,'',plan.qb19,'',plan.r119,plan.r219];st.custom=true;st.foundation30=true;st.notes='First principles · '+st.notes
+  }
   if(st.type==='ai')st.model=model19()
   a.cohorts.push(st)
   if(keep18()){location.hash=path19(i,4);return}
@@ -1413,7 +1418,7 @@ function bindFaculty19(i,plan){
   const job=$('role19').value
   if(!job){root.textContent='Select a role first.';return}
   const duties={professor:'Identify a hidden prerequisite, define it and write a short worked example followed by one step of guided practice.',peer:'Teach this to a peer using a different situation. Include a counterexample and an open question.',examiner:'Write two distinct but comparable unseen, self-contained problems and two shared observable marking criteria. Provide no key.',fact:'List checkable claims with possible counterexamples, uncertainties and the specific source evidence a human should verify. Do not invent citations.',curriculum:'Compare the teaching with the supplied outcome if present. Identify untested work and supervised requirements. Avoid any equivalence claim.',access:'Plan and critique a beginner walkthrough covering keyboard, labels, small screens and easy recovery. Clearly distinguish tests to run from observed failures.'}
-  const prompt=[title(i),targets19[i],job==='examiner'?'':lessonText19(lessons18[i]),job==='curriculum'?s.lab19?.[i]?.standard:''].filter(Boolean).join('\n\n')
+  const prompt=[title(i),plan.foundation30?Campus30.studyText(i,'goal'):targets19[i],job==='examiner'?'':plan.foundation30?Campus30.studyText(i):lessonText19(lessons18[i]),job==='curriculum'?s.lab19?.[i]?.standard:''].filter(Boolean).join('\n\n')
   root.textContent='Working locally with '+model19()+'…'
   run19($('draft19'),$('stopjob19'),root,async signal=>{
    const txt=await ask19(model19(),duties[job]+' Keep the answer under 260 words.',prompt,signal)

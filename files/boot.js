@@ -35,6 +35,12 @@ function allCourses(){
  return ids.map(state).filter(t=>t.pin||t.active).sort((a,b)=>Number(b.pin)-Number(a.pin)||b.at-a.at||a.i-b.i)
 }
 function primary(){
+ const last=s.campus30?.last
+ if(last&&courses[last[0]]){
+  const t=state(last[0])
+  if(last[2]!=null&&t.c.lessons[last[2]]){t.j=last[2];t.title=t.c.lessons[t.j][0]}
+  return t
+ }
  const history=allCourses()
  const recent=history.filter(x=>x.pos).sort((a,b)=>b.at-a.at)[0]
  const pref=read('ca.learn.settings',{}).course
