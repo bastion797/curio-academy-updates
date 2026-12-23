@@ -23,8 +23,8 @@ function scope(){
   return {name,topic,i:null,j:null,n:null,elective:+a,key:'elective.'+(+a)}
  }
  let i=null,j=null,n=null,term=null
- if(['coach31','study30','session30','proof30','show30','lab19','book17','peer18','course','lesson','reading','chapter','unit','project','review','exam'].includes(p))i=+a
- if(['coach31','lesson','reading','proof30'].includes(p))j=+b
+ if(['path40','desk40','studio40','trial40','oral40','degree40','coach31','study30','session30','proof30','show30','lab19','book17','peer18','course','lesson','reading','chapter','unit','project','review','exam'].includes(p))i=+a
+ if(['oral40','coach31','lesson','reading','proof30'].includes(p))j=+b
  if(['chapter','project','show30'].includes(p))n=+b
  if(p==='glossary'&&a==='course'){i=+b;n=+c}
  if(p==='term'){term=lexById.get(a);i=term?.i;j=term?.j}
@@ -54,6 +54,8 @@ const modes={
  Reviewer:'Review submitted work. State the rubric, support conclusions with concrete details, give one actionable revision and a way to check it.'
 }
 const prompts=[
+ ['Diagnose','Ask one short question, wait for me, and identify which prerequisite needs work. Adapt the next example to the first error you see.'],
+ ['New exercise','Create one new application with different inputs. Give no answer until I try. Then compare the reasoning against explicit criteria.'],
  ['Simplify','Explain the central idea in plain language. Define unfamiliar terms first.'],
  ['Go deeper','Explain the mechanism step by step, including limitations and any relevant equations with units.'],
  ['Quiz me','Ask me one original practice question about this material. Wait for my answer before giving any feedback.'],
