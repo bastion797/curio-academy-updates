@@ -1,13 +1,13 @@
 {
   "app": {
-    "version": "9.1.0",
-    "notes": "Open Workshops from Home for 167 specialist cases, 72 short challenges and nine interactive investigations. Chapters also offer optional topic tutorials with local Ollama. Refresh your offline copy in Settings.",
+    "version": "10.0.0",
+    "notes": "Open Learning desk on Home. Try new teaching examples and cases in every chapter, 20 interdisciplinary paths, workbenches, portfolio revisions, eight-term plans and optional local tutoring. Refresh your offline copy in Settings.",
     "files": {
-      "app.js": "f5dca17fba6ea690a2a3ee96ddbfc8c343ae6d1a919e765e68625b27bf0b8bb7",
+      "app.js": "248eb575c4ce672c7147d30693d46074128fda99150fa5c184fe83033f525e05",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
       "boot.js": "8dfe6750f9aa4183386d00d90325fe0fd8d321ed45facebaec2af0e9ad1cdaec",
       "campus.js": "e6d1222ee8a8e05269358b140c720d4bcd0a1146468bbeb7fb528603a0438d4a",
-      "home.css": "25de9b87dafacecfa2d4e49d9c0c79eaaf4001f6f2020940205305edb5b95255",
+      "home.css": "54a1e79ae51ad3dad40f810f44c2a1e5144aa1a4441fe486f5cace71e9c6ab39",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
@@ -27,7 +27,7 @@
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 9.1.0 for the latest courses and workshops.",
+    "notes": "Install Application 10.0.0 for the latest classrooms and study tools.",
     "files": {}
   }
 }
