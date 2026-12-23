@@ -18,13 +18,14 @@ function write(k,val){try{localStorage.setItem('ca.prof.'+k,JSON.stringify(val))
 function extraCourses(){return typeof electives!=='undefined'&&Array.isArray(electives)?electives:[]}
 function scope(){
  const [p,a,b,c,d]=location.hash.slice(1).split('/')
+ if(p==='elective80')return {name:extraCourses()[+b]?.[0],topic:extraCourses()[+b]?.[1],i:null,j:null,n:null,elective:+b,key:'elective.'+(+b)}
  if(p==='electives'&&extraCourses()[+a]){
   const [name,topic]=extraCourses()[+a]
   return {name,topic,i:null,j:null,n:null,elective:+a,key:'elective.'+(+a)}
  }
  let i=null,j=null,n=null,term=null
- if(['room60','practice60','lab60','research60','major60','study60','path40','desk40','studio40','trial40','oral40','degree40','coach31','study30','session30','proof30','show30','lab19','book17','peer18','course','lesson','reading','chapter','unit','project','review','exam'].includes(p))i=+a
- if(['room60','practice60','lab60','research60','major60','study60','oral40','coach31','lesson','reading','proof30'].includes(p))j=+b
+ if(['class80','workshop80','term80','paper80','test80','studio80','review80','rules80','room60','practice60','lab60','research60','major60','study60','path40','desk40','studio40','trial40','oral40','degree40','coach31','study30','session30','proof30','show30','lab19','book17','peer18','course','lesson','reading','chapter','unit','project','review','exam'].includes(p))i=+a
+ if(['class80','workshop80','term80','paper80','test80','studio80','review80','rules80','room60','practice60','lab60','research60','major60','study60','oral40','coach31','lesson','reading','proof30'].includes(p))j=+b
  if(['chapter','project','show30'].includes(p))n=+b
  if(p==='glossary'&&a==='course'){i=+b;n=+c}
  if(p==='term'){term=lexById.get(a);i=term?.i;j=term?.j}
@@ -256,7 +257,7 @@ function modelControls(){
  if(by('model'))by('model').onchange=e=>{prefs.model=e.target.value;write('prefs',prefs)}
 }
 function settings(){
- by('content').innerHTML='<div class=cp-scroll><h2>Local tutoring</h2><div id=cp-models></div><div id=cp-metrics role=status></div><label>Conversation window<select id=cp-ctx>'+[4096,8192,16384,32768].map(n=>'<option value='+n+(+prefs.ctx===n?' selected':'')+'>'+n.toLocaleString()+' tokens</option>').join('')+'</select></label><small>A smaller window conserves GPU memory. Only recent messages travel with each question.</small><label>Release model after<select id=cp-idle>'+options(['0s','1m','5m','15m','30m'],prefs.idle)+'</select></label><h2>How you learn</h2><label>Level<select id=cp-level>'+options(['Beginner','Intermediate','Advanced'],prefs.level)+'</select></label><label>Teaching preferences<textarea id=cp-profile placeholder="Goals, examples I like, what I find hard…" maxlength=800>'+E(prefs.profile)+'</textarea></label><small>This profile is included in each new request. Clear the text to remove it. Changes save automatically.</small><div class=cp-divider><h3>Privacy</h3><p>Curio sends tutoring requests to your connected desktop. There is no fallback to paid AI. Optional browser dictation may share audio with a separate speech provider and requires permission each time. Questions and answers stay in this browser’s history unless exported, backed up or synced. Books stay in local storage on this device. An answer may quote them. Images are attached to one request only.</p><p>Generated material can be inaccurate. Check sources and calculations. Avoid including confidential information.</p></div></div>'
+ by('content').innerHTML='<div class=cp-scroll><h2>Local tutoring</h2><div class=cp-row><button type=button data-voice8>Reading voice</button></div><div id=cp-models></div><div id=cp-metrics role=status></div><label>Conversation window<select id=cp-ctx>'+[4096,8192,16384,32768].map(n=>'<option value='+n+(+prefs.ctx===n?' selected':'')+'>'+n.toLocaleString()+' tokens</option>').join('')+'</select></label><small>A smaller window conserves GPU memory. Only recent messages travel with each question.</small><label>Release model after<select id=cp-idle>'+options(['0s','1m','5m','15m','30m'],prefs.idle)+'</select></label><h2>How you learn</h2><label>Level<select id=cp-level>'+options(['Beginner','Intermediate','Advanced'],prefs.level)+'</select></label><label>Teaching preferences<textarea id=cp-profile placeholder="Goals, examples I like, what I find hard…" maxlength=800>'+E(prefs.profile)+'</textarea></label><small>This profile is included in each new request. Clear the text to remove it. Changes save automatically.</small><div class=cp-divider><h3>Privacy</h3><p>Curio sends tutoring requests to your connected desktop. There is no fallback to paid AI. Optional browser dictation may share audio with a separate speech provider and requires permission each time. Questions and answers stay in this browser’s history unless exported, backed up or synced. Books stay in local storage on this device. An answer may quote them. Images are attached to one request only.</p><p>Generated material can be inaccurate. Check sources and calculations. Avoid including confidential information.</p></div></div>'
  modelControls()
  for(const key of ['ctx','idle','level','profile'])by(key).oninput=e=>{prefs[key]=key==='ctx'?Number(e.target.value):e.target.value;write('prefs',prefs)}
 }
@@ -307,7 +308,7 @@ function formatted(text){
  return E(text).replace(/^\s*#{1,6} (.*)$/gm,'<strong>$1</strong>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\x60\x60\x60(\w*)\n?([\s\S]*?)\x60\x60\x60/g,'<pre>$2</pre>').replace(/\x60([^\n\x60]+)\x60/g,'<code>$1</code>')
 }
 function turnHTML(t,n){
- return '<div id=cp-turn-'+n+' class=cp-user><small>You'+(t.image?' · Image attached':'')+'</small>'+(t.quote?'<blockquote>'+E(t.quote)+'</blockquote>':'')+'<div>'+E(t.q)+'</div></div><div class=cp-reply><small>'+E(t.mode)+' · '+E(t.model)+' · '+shortDate(t.date)+'</small><div>'+formatted(t.a)+'</div></div><div class=cp-row>'+button('note:'+n,'Save to notes')+button('copy:'+n,'Copy')+button('again:'+n,'Ask again')+button('quote:'+current+':'+n,'Use answer in draft')+('speechSynthesis'in window?button('listen:'+n,'Read aloud'):'')+'</div>'+contextHTML(t)+'<small>'+E(t.speed)+'</small>'
+ return '<div id=cp-turn-'+n+' class=cp-user><small>You'+(t.image?' · Image attached':'')+'</small>'+(t.quote?'<blockquote>'+E(t.quote)+'</blockquote>':'')+'<div>'+E(t.q)+'</div></div><div class=cp-reply><small>'+E(t.mode)+' · '+E(t.model)+' · '+shortDate(t.date)+'</small><div>'+formatted(t.a)+'</div></div><div class=cp-row>'+button('note:'+n,'Save to notes')+button('copy:'+n,'Copy')+button('again:'+n,'Ask again')+button('quote:'+current+':'+n,'Use answer in draft')+button('listen:'+n,'Read aloud')+'<button type=button data-voice8>Voice</button>'+'</div>'+contextHTML(t)+'<small>'+E(t.speed)+'</small>'
 }
 let draftId=null,lastFailure=''
 // Browser mic processing is separate from Ollama. Require a deliberate choice
@@ -536,7 +537,7 @@ async function act(raw){
  if(busy&&!allowedDuring.has(a))return note('Stop or finish the current response first.')
  if(mic&&a!=='cancelvoice')return note('Finish or cancel dictation before continuing.')
  switch(a){
- case 'voice':return voiceMenu()
+ case 'voice':CurioVoice.stop();return voiceMenu()
  case 'devicevoice':return listenHere(true)
  case 'remotevoice':return listenHere(false)
  case 'cancelvoice':return stopMic()
@@ -604,11 +605,7 @@ async function act(raw){
  if(window.CurioLearn?.clip)note(window.CurioLearn.clip(sc.i,sc.j,text)?'Saved to your notebook.':'Could not save the note.')
  else return copy(text)
  break}
- case 'listen':{
- if(speechSynthesis.speaking){speechSynthesis.cancel();return}
- const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith('en'))
- if(!voice)return note('No local English voice available. Check installed voices and retry.')
- const u=new SpeechSynthesisUtterance(t.a);u.voice=voice;speechSynthesis.speak(u);break}
+ case 'listen':CurioVoice.reply(t.a,drawer.querySelector('[data-act="listen:'+Number(x)+'"]'));break
  case 'book':bookScreen(x,y);break
  case 'page':{
  const found=pieces.find(r=>r.id===x&&r.index===+y)
@@ -682,7 +679,7 @@ function open(i=0,promptText,quote){
 function close(){
  stopMic()
  drawer.hidden=true;document.body.classList.remove('cp-docked')
- if(window.speechSynthesis?.speaking)speechSynthesis.cancel()
+  window.CurioVoice?.stop()
  if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true})
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMic()})

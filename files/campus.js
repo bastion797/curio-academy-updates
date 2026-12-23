@@ -157,30 +157,10 @@ document.addEventListener('click',e=>{
  }
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('caMenu').open=false})
-let currentVoice=0
-function stopVoice(){
- currentVoice++
- if(window.speechSynthesis)speechSynthesis.cancel()
- for(const el of document.querySelectorAll('[data-cact="listen"]'))el.textContent='Listen'
-}
+function stopVoice(){window.CurioVoice?.stop()}
 function listen(el){
- const stop=el.dataset.play==='yes'
- stopVoice();el.dataset.play=''
- if(stop)return
- if(!window.speechSynthesis)return alert('Speech synthesis is unavailable in this browser.')
- const voices=speechSynthesis.getVoices().filter(v=>v.localService&&/^en/i.test(v.lang))
- if(!voices.length)return alert('No local English voice is ready. Try again after your system loads its voices or install an English voice.')
- const passages=Array.from(document.querySelectorAll('#app h1,#app h2,#app h3,#app p')).filter(n=>n.offsetHeight>0).flatMap(n=>n.innerText.match(/[^.!?]+[.!?]*/g)||[])
- const run=currentVoice
- el.dataset.play='yes';el.textContent='Stop audio'
- function read(){
-  if(currentVoice!==run)return
-  if(!passages.length){el.textContent='Listen';el.dataset.play='';return}
-  const u=new SpeechSynthesisUtterance(passages.shift())
-  u.voice=voices[0];u.rate=.98;u.onend=read;u.onerror=()=>{el.textContent='Listen';el.dataset.play=''}
-  speechSynthesis.speak(u)
- }
- read()
+ const passages=Array.from(document.querySelectorAll('#app h1,#app h2,#app h3,#app p')).filter(n=>n.offsetHeight>0&&!n.closest('.caAdded,dialog,[hidden]')).map(n=>n.innerText)
+ CurioVoice.play(passages,el)
 }
 const latestKey='ca.study.lastPos',courseKey=i=>'ca.study.resume.'+i
 function address(hash){
@@ -273,7 +253,7 @@ function route(page,i,j){
   line.className='caAdded'
   line.innerHTML='<summary>Study tools · '+(page==='lesson'||page==='reading'?'Notes, quiz &amp; audio':'Skills &amp; practice')+'</summary>'+
   (['lesson','reading'].includes(page)?CurioLearn.lesson(i,j):'')+
-  '<div class=caTools><a href="#hub/skills/'+i+'">Skill tree</a><a href="#hub/portfolio/'+i+'">Portfolio</a>'+CurioLabs.link(i)+'<button data-cact="listen">Listen</button><button data-cact="print">Print / PDF</button></div>'
+  '<div class=caTools><a href="#hub/skills/'+i+'">Skill tree</a><a href="#hub/portfolio/'+i+'">Portfolio</a>'+CurioLabs.link(i)+'<button data-cact="listen">Listen</button><button type=button data-voice8>Reading voice</button><button data-cact="print">Print / PDF</button></div>'
   if(row)row.after(line);else box.querySelector('h1')?.after(line)
  }
  if(address(last)){
@@ -311,7 +291,7 @@ function show(page){
  <section class=panel><h2>Study reminders</h2><p>Choose when to study. Import the downloaded event into your calendar to schedule four weekly sessions in local time. Curio does not access your calendar.</p>
  <div class=caTools><label>First day <input type=date id=caDate required></label><label>Time <input type=time id=caTime value=18:00 required></label><button id=caCalendar>Save calendar file</button></div></section><section class=panel><h2>Install &amp; study offline</h2><p>In Chrome on Android, use the browser menu and choose Add to Home screen or Install app. Desktop browsers may also offer an install icon.</p><p>Save the whole academy for offline reading, including the diagrams and tools. Allow about 45 MB. External sites and live desktop answers still require a connection. Only save private content on your own device.</p><div class=caTools>
  <button hidden id=caInstall>Install Curio</button><button id=caOffline>Save for offline use</button><button id=caErase>Remove offline course files</button></div><small id=caCache>Checking offline availability…</small></section>
- <section class=panel><h2>Reading preferences</h2><label><input type=checkbox id=caDay> Light paper for full lesson readings</label><label><input type=checkbox id=caLarge> Larger text in full readings</label><p>Use Study tools inside a lesson to listen with an installed English voice or print a PDF.</p></section><div id=caMsg role=status></div></article>`
+ <section class=panel><h2>Reading preferences</h2><label><input type=checkbox id=caDay> Light paper for full lesson readings</label><label><input type=checkbox id=caLarge> Larger text in full readings</label><p>Use Study tools in a lesson to listen or print a PDF.</p><div class=caTools><button data-voice8>Reading voice</button></div></section><div id=caMsg role=status></div></article>`
  const on=(id,fn)=>{if($(id))$(id).onclick=async e=>{try{say('');await fn(e)}catch(err){say(err.message)}}}
  $('caDay').checked=localStorage.curioDay==='yes';$('caLarge').checked=!!s.largePrint
  on('caDay',()=>{localStorage.curioDay=$('caDay').checked?'yes':'no';display()})
