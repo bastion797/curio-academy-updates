@@ -1,13 +1,13 @@
 {
   "app": {
-    "version": "5.0.0",
-    "notes": "Lesson prerequisites, 699 misconception checks with worked explanations, 7/30/90-day reviews, a fictional rule lab and five-way local Ollama comparisons in all 54 courses. Open More and choose Skill checks.",
+    "version": "5.1.0",
+    "notes": "All 699 lessons have a new worked example, a prediction to make, and an explanation to compare with your first attempt. Choose Revisit to find an example later in Skill checks.",
     "files": {
-      "app.js": "278696bae556dbbe6c1f609cf55b5d4db0fde75a584b6529e7331a4ce5055745",
+      "app.js": "343c03014bc3be558c5fcd981c9d17f0e594b008694dddd223aa092547c46e60",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
       "boot.js": "1b41d19be388913184f18e46c528188a407dba8f0658b72898ad342b674017d4",
       "campus.js": "440c163c5d3fa8f8a94b7674ad89b7429ec295e4ceacc8d9fc3e326dbce403f9",
-      "home.css": "092007f65d872747d53d30f137a0b3fe899d724ea654166d4d096c23e99319ec",
+      "home.css": "c3fdb0aff887f4938f5d17b8f29cc4adf2c1f484e66237615d9b52a7b786ff99",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
@@ -20,7 +20,7 @@
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 5.0.0 to receive the teaching and navigation changes.",
+    "notes": "Install Application 5.1.0 for the revised lessons and examples.",
     "files": {}
   }
 }
