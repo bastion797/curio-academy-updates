@@ -1,13 +1,13 @@
 {
   "app": {
-    "version": "8.0.0",
-    "notes": "Classroom brings together readings, labs, seminars, project weeks, exams and scheduled recall. Pick your narrator under More \u2192 Reading voice. Includes the 6.2 through 8.0 study changes in one update.",
+    "version": "9.0.0",
+    "notes": "From Home, choose Browse courses for the 167-course library, long-form source readings, new chapters, practice, project records and exams. Refresh any offline copy in Settings.",
     "files": {
-      "app.js": "f70f212c41c62dde95434c369c720446c898699a3dfab559dfb19d088ae5bf1f",
+      "app.js": "ec03fc5d40079c0095e6323cf9c8733c2d0e20064c3c30d183299f9c5554186b",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
-      "boot.js": "1b41d19be388913184f18e46c528188a407dba8f0658b72898ad342b674017d4",
-      "campus.js": "80e3dc9450d80fdf8f67dda5f51ad0fcd2c862d22842817b04ee31d642791657",
-      "home.css": "b1312624a73e0a33c6f7bd0b777ac66933bdf6e857c8ea5a4d73f97556e40ed0",
+      "boot.js": "8dfe6750f9aa4183386d00d90325fe0fd8d321ed45facebaec2af0e9ad1cdaec",
+      "campus.js": "e6d1222ee8a8e05269358b140c720d4bcd0a1146468bbeb7fb528603a0438d4a",
+      "home.css": "0d44ae034e037cd777a544d232f5b8d99fbd71dc2e374aa64c9c9a1794b05b8b",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
@@ -15,13 +15,19 @@
       "longform.js": "984d016b961de42ddefe96f5af0deff4cfc8f6861cd4374e4c521fecdbfedb3f",
       "reader.js": "7ae033069d4b4ed9b660cf331939a9ff2dce9c6e15214ca2534dc2238e212360",
       "curriculum.js": "1c99b577a8ff65ccbe2fd9fcdd1fcadc756146792346c28b6a549594db54929f",
-      "prof.js": "3387e41c2ce615dbcc3ff1cc3a154381b1c2ed29c273c571856e2fb31095fc27",
-      "labs.js": "38210c7445d3fa92b95272ec1944fc15673fe1c3dd93e267ff71a2d076aa2133"
+      "prof.js": "155741ead8d08c539dc74521e9ac587431bec2483667de8adab54a7361d17285",
+      "labs.js": "38210c7445d3fa92b95272ec1944fc15673fe1c3dd93e267ff71a2d076aa2133",
+      "service9.js": "d66f6ef55147eaadf7987186882fe52fa61783a7294c63beff675f40e4efb9dd",
+      "shelf0.json": "efd583e4a8af7e5e986bfaf4008108449ec12ead516b38bc4af6174ee69b8034",
+      "shelf1.json": "53c70cd35c392ffc86aebc8525082ec934a14715934f34fb1f2b0d3aa23336e2",
+      "shelf2.json": "54df6712191ceb73b409b9a7155f9487d928e13d2539c59f1ec5d2dee5025382",
+      "shelf3.json": "21713858a3b0012b862f6e58edf6d9ff006c498babbad0ee2ad6dc0790553731",
+      "shelf4.json": "0ef39e0cd27ef02269ee12793f667121ae1428e25098715c863a6a50ee4dcfa7"
     }
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 8.0.0 for Classroom and new practice materials.",
+    "notes": "Install Application 9.0.0 for the expanded course library.",
     "files": {}
   }
 }
