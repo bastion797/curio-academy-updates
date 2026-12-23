@@ -155,6 +155,7 @@ function studyIndex(){
   c.lessons.forEach(([t,why],j)=>put('Lessons',t,c.title+' · Lesson '+(j+1),'#lesson/'+i+'/'+j,why))
   modules[i].forEach(([t],j)=>put('Lessons',t,c.title+' · Applied module','#unit/'+i+'/'+j))
  })
+ window.CurioNine?.index9(put)
  electives.forEach(([t,d,,,,,,,,,word],i)=>put('Electives',t,d,'#electives/'+i,word))
  lexicon.forEach(t=>put('Glossary',t.name,courses[t.i].title+' · Definition','#term/'+t.id))
  index=entries
@@ -180,6 +181,7 @@ function notebook(){
    if(Number.isInteger(v?.i))note(v.i,v.j,v.text)
   }
  }
+ for(const [title,name,body,href]of window.CurioNine?.notes9()||[])entries.push({kind:'Notes',title,key:norm(title),text:norm(body),desc:name+' · '+body.slice(0,80),href})
  return entries
 }
 function showHits(input,host,modal=false){

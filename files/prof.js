@@ -18,6 +18,7 @@ function write(k,val){try{localStorage.setItem('ca.prof.'+k,JSON.stringify(val))
 function extraCourses(){return typeof electives!=='undefined'&&Array.isArray(electives)?electives:[]}
 function scope(){
  const [p,a,b,c,d]=location.hash.slice(1).split('/')
+ const ctx=window.CurioNine?.subjectScope(p,+a,+b);if(ctx)return ctx
  if(p==='elective80')return {name:extraCourses()[+b]?.[0],topic:extraCourses()[+b]?.[1],i:null,j:null,n:null,elective:+b,key:'elective.'+(+b)}
  if(p==='electives'&&extraCourses()[+a]){
   const [name,topic]=extraCourses()[+a]
@@ -141,6 +142,7 @@ function lessons(){
  const body=[word+' — '+definition,intro,example,exercise,question,'Project choices · '+outputs.join(', '),'Further reading · '+source].join('\n')
  catalog.push({elective:index,name,body,match:fold(body),head:fold(name+' '+word),id:'#electives/'+index})
  })
+ for(const row of window.CurioNine?.catalogForProf()||[])catalog.push({...row,head:fold(row.name),match:fold(row.body)})
  return catalog
 }
 function lookup(question,filter,lim=4,anchor=false){
@@ -148,7 +150,7 @@ function lookup(question,filter,lim=4,anchor=false){
  const rows=filter==='all'?[...lessons(),...pieces]:filter==='books'?pieces:filter==='course'?lessons():pieces.filter(x=>x.id===filter)
  const hit=[]
  for(const r of rows){
- const isElective=sc.elective!==undefined&&sc.elective===r.elective
+ const isElective=(sc.elective!==undefined&&sc.elective===r.elective)||(sc.nine&&r.nine===sc.nine)
  const same=sc.i!==null&&r.i===sc.i
  const direct=anchor&&(isElective||same&&(r.j===sc.j||(sc.j===null&&sc.n!==null&&sc.n===r.n)))
  let score=0

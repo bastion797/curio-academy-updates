@@ -361,7 +361,7 @@ async function cacheApp(enable){
   say('Course files removed.');return checkCache()
  }
  say('Downloading course files. Keep this screen open…')
- const r=await navigator.serviceWorker.register('./sw.js')
+ const r=await navigator.serviceWorker.register('./service9.js',{updateViaCache:'none'})
  await r.update()
  const worker=(await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('This browser or host does not allow offline installation.')),18000))])).active
  const channel=new MessageChannel()
@@ -377,6 +377,6 @@ async function cacheApp(enable){
  if($('caErase'))$('caErase').disabled=true
  worker.postMessage('save',[channel.port2])
 }
-if(navigator.serviceWorker)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+if(navigator.serviceWorker)navigator.serviceWorker.register('./service9.js',{updateViaCache:'none'}).catch(()=>{})
 window.CurioDesk={route,show,resumeAt,async snapshot(){await vault('beforeUpdate',{format:'curio-v1',at:Date.now(),values:stored(true)})},async recovery(){const copy=await vault('beforeUpdate');if(!copy)throw Error('No pre-update copy in this browser yet.');exportFile(copy,'Curio-before-update')}}
 })()
