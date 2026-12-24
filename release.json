@@ -1,13 +1,13 @@
 {
   "app": {
-    "version": "10.1.0",
-    "notes": "Clearer explanations and examples in 365 lessons. Practice questions now include the setup. Open Something unclear? to save a sentence for review. Refresh your offline copy in Settings.",
+    "version": "10.2.0",
+    "notes": "Revised textbook readings, clearer project instructions and worked examples for missing steps. Open Classroom and select Textbook. Refresh your offline copy on your companion device.",
     "files": {
-      "app.js": "c8729a089801ffe97ffbbf62f6e0bac68982cdd3b6fa37585b5d5ae4511e3109",
+      "app.js": "cd62793d90d0f47c28a9e565da45bdd48ad74dc91b890a4d2b76c7b622ce8ab4",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
       "boot.js": "8dfe6750f9aa4183386d00d90325fe0fd8d321ed45facebaec2af0e9ad1cdaec",
       "campus.js": "e6d1222ee8a8e05269358b140c720d4bcd0a1146468bbeb7fb528603a0438d4a",
-      "home.css": "0a6aee4ca896676ed4c2d3eeb10e7312ac486a9851fde7f0c6dbd5f029f34c91",
+      "home.css": "fd5194aa8343e6d52fd3602004f4f69d4272150d7f096e21244db0917e569cdf",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
@@ -27,7 +27,7 @@
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 10.1.0 for the revised explanations and exercises.",
+    "notes": "Install Application 10.2.0 for the revised explanations and exercises.",
     "files": {}
   }
 }
