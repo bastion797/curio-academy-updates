@@ -323,7 +323,7 @@ const CurioSchool=(()=>{
   const key=()=>[i,j,level.value].join('-')
   function record(op,k,val){
    return new Promise((resolve,reject)=>{
-    const req=indexedDB.open('curio.extra',1)
+    const req=indexedDB.open(window.profile103.db('curio.extra'),1)
     req.onupgradeneeded=()=>req.result.createObjectStore('readings')
     req.onerror=req.onblocked=()=>reject(Error('Storage unavailable'))
     req.onsuccess=()=>{

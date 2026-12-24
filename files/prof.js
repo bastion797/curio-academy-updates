@@ -89,7 +89,7 @@ const status=()=>!local()?'Offline tools':({idle:'Check AI',wait:'Connecting…'
 function setStatus(x){state=x;by('status').textContent=status();by('status').classList.toggle('cp-ok',local()&&x==='online')}
 function startDB(){
  return new Promise((ok,bad)=>{
- const r=indexedDB.open('curio.prof',1)
+ const r=indexedDB.open(window.profile103.db('curio.prof'),1)
  r.onupgradeneeded=()=>r.result.createObjectStore('books',{keyPath:'id'})
  r.onerror=()=>bad(r.error)
  r.onsuccess=()=>{db=r.result;ok()}

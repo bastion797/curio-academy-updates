@@ -1125,3 +1125,71 @@ body:has(#caFinder[open]){overflow:hidden}
 .nine .revised102 .qtext:first-child{margin-top:0}
 .nine .reader102 code{tab-size:2}
 
+
+/* Curio 10.3. Keep data controls scoped to their own page and Settings. */
+.dm103{padding:12px 0 60px;max-width:1120px;margin:auto;overflow-wrap:anywhere;color:#f6f3ff;text-align:left}
+.dm103 [hidden]{display:none!important}
+.dm103 h1,.dm103 h2,.dmEntry h2{font-family:Georgia,serif;color:#faf7ff;line-height:1.16;letter-spacing:-.02em}
+.dm103 h1{font-size:clamp(34px,5vw,47px);margin:19px 0 9px}
+.dm103 h2,.dmEntry h2{font-size:25px;margin:0}
+.dm103 h3{font:700 20px Georgia;margin:24px 0 8px}
+.dm103 p,.dmEntry p{color:#c4c2d7;line-height:1.55;margin:9px 0 16px;font-size:15px}
+.dm103 p.dmIntro{font-size:17px;margin-bottom:26px}
+.dm103 a,.dmEntry small,.dm103 strong,.dmNow{color:#cbbaff}
+.dm103 a:hover{text-decoration:underline}
+.dmNow{display:block;text-align:center;padding:5px 14px 9px;overflow-wrap:anywhere;font-size:14px}
+.dmGrid,.dmSide,.dmChoices,.dmPair{display:grid;align-items:start;gap:20px;grid-template-columns:minmax(0,1.7fr) minmax(325px,1fr)}
+.dmSide{grid-template-columns:minmax(0,1fr)}
+.dmPane,.dmEntry{padding:clamp(17px,2vw,26px);background:#1a1a2c;border:1px solid #36374e;border-radius:18px;min-width:0;box-shadow:0 6px 18px #08081518}
+.dmEditor{border-color:#50456f;background:linear-gradient(148deg,#211e38,#191a2c 28%)}
+.dmTop,.dmEntry,.dmActions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.dmEntry p{margin:4px 0 0}
+.dmEntry small{display:block;margin-bottom:8px;overflow-wrap:anywhere}
+.dmActions{justify-content:flex-start;gap:10px;margin-top:16px}
+.dmLabel{padding:5px 10px;border-radius:9px;background:#143538;color:#a3ecd8;font-weight:600;font-size:13px;max-width:100%}
+.dm103 label{display:block;color:#e6defd;font:600 14px/1.5 system-ui;margin:0}
+.dm103 label:not(.dmChoice)>select,.dm103 input:not([type=checkbox]){display:block;width:100%;max-width:100%;height:46px;border-radius:9px;border:1px solid #53526d;background:#121222;color:#f7f4ff;font:400 16px system-ui;margin:7px 0 10px;padding:0 11px;min-width:0;text-overflow:ellipsis}
+.dm103 select:disabled{opacity:.58}
+.dm103 input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:#c9b4fa;flex:0 0 auto}
+.dm103 button,.dmEntry a{display:inline-flex;align-items:center;justify-content:center;margin:0;min-height:42px;padding:10px 15px;font:600 14px/1.35 system-ui;border-radius:10px;border:1px solid #514d70;background:#2b2b46;color:#f0ebff}
+.dm103 button:hover,.dmEntry a:hover{filter:brightness(1.14)}
+.dm103 button.dmMain,.dmEntry a{background:#cebdff;color:#1c1133;border-color:#cebdff}
+.dm103 button.dmDanger{background:#ffaeae;color:#380e19;border-color:#ffaeae}
+.dm103 button.dmOutlineDanger,.dm103 .dmRisk summary{color:#ffb7bb}
+.dm103 button.dmOutlineDanger{border-color:#674352;background:#32202e}
+.dm103 button:disabled{opacity:.43;cursor:default}
+.dm103 :focus-visible,.dmEntry a:focus-visible{outline:3px solid #92ebd5;outline-offset:3px}
+.dm103 small{display:block;font:400 13px/1.48 system-ui;color:#bbb9cf;margin-top:4px}
+.dmPair,.dmChoices{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.dmPair label,.dmChoices label{min-width:0}
+.dm103 .dmChoice,.dm103 #dmMatches label{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid #39384f;background:#171728;border-radius:10px;cursor:pointer}
+.dm103 .dmChoice:has(input:checked){background:#292541;border-color:#8270b0}
+.dm103 .dmChoice b{color:#f6f2ff;font-size:15px}
+.dmChecks{border-top:1px solid #403e59;padding-top:15px;margin-top:17px}
+.dm103 .dmChecks .dmChoice,.dm103 .dmRisk .dmChoice{background:none;padding:8px 0;border:0}
+.dm103 #dmMatches{max-height:225px;overflow:auto;border-radius:10px;border:1px solid #43405a}
+.dm103 #dmMatches label{border-radius:0;padding:10px;border:0;background:#141422}
+.dm103 #dmMatches label:has(input:checked){background:#2d2b4e}
+#dmSelection{font-size:14px;color:#92dfcf;margin-top:9px}
+.dm103 #dmScoped{font-size:13px}
+.dm103 #dmNewPanel,.dmCopy,#dmCopies{border-top:1px solid #37384f;margin-top:15px;padding-top:15px}
+#dmCopies .dmCopy:first-child{padding-top:0;border:0;margin-top:0}
+.dmCopy .dmActions{margin-top:10px}
+.dm103 #dmRemove{margin-top:16px}
+.dmRisk{border-color:#604552}
+.dm103 summary{cursor:pointer;font-weight:600;color:#d8c9ff}
+.dm103 .dmAlert,.dm103 .dmOK,.dm103 .dmNote{padding:14px 16px;border-radius:10px;font-size:15px;margin:0 0 18px}
+.dm103 .dmOK{background:#153537;color:#b3f6dc}
+.dm103 .dmNote{background:#2c2845;color:#e1d7ff}
+.dm103 .dmAlert{color:#ffcbca;background:#432733}
+#dmProblem{color:#ffc9c7}
+.dm103 dialog{background:#1a1a2d;color:#f6f5ff;width:min(600px,94vw);max-width:94vw;max-height:89dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,26px);border:1px solid #69608b;border-radius:18px;box-shadow:0 24px 90px #06061080}
+.dm103 dialog::backdrop{background:#060610c9}
+.dm103 dialog h2{font-size:30px;margin:13px 0}
+.dm103 dialog .dmTop strong{font-size:12px;letter-spacing:.1em}
+.dmReview{background:#111122;border-radius:11px;padding:17px;margin:16px 0}
+.dmReview summary{font-size:14px;padding:9px 0}
+.dmReview ul,.dmReview ol{font-size:13px;color:#d4cde7;max-height:200px;overflow:auto;padding:6px 0 6px 19px;line-height:1.8}
+.dmPrompt b{color:#fff;letter-spacing:.06em}
+@media(max-width:900px){.dmGrid{grid-template-columns:minmax(0,1fr)}.dm103 h1{font-size:35px}}
+@media(max-width:570px){.dmChoices,.dmPair{grid-template-columns:minmax(0,1fr);gap:6px}.dm103 button{min-height:44px}.dm103 .dmChoice{padding:11px}.dm103 .dmActions{gap:7px}.dm103 p.dmIntro{font-size:15px}}

@@ -1,3 +1,48 @@
+;(()=>{
+'use strict'
+const native=window.localStorage,registry='curio.profiles103',addr='curio.profile103.',epoch='curio.change103',lock='curio.writing103'
+const defaults=()=>({active:'main',people:[{id:'main',name:'My learning'}]})
+const read=()=>{
+ const t=native.getItem(registry)
+ if(!t)return defaults()
+ const x=JSON.parse(t)
+ if(x.people[0].id!=='main'||!x.people.some(a=>a.id===x.active)||x.people.some(a=>!/^(main|u[0-9a-f]{24})$/.test(a.id)||typeof a.name!=='string'))throw Error('Check your local profile list before proceeding.')
+ return x
+}
+const current=read(),id=current.active,initial=native.getItem(epoch),first=native.getItem(registry)
+const token=()=>'u'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')
+const prefix=who=>who==='main'?'':addr+who+':'
+const owned=k=>/^(?:ca\.(?:study|lab|learn|prof)\.|curio(?:$|Day$|Auto$|[-.])|v50StudyVisits$)/.test(k)&&![registry,epoch,lock].includes(k)&&!k.startsWith(addr)
+const keys=who=>Object.keys(native).filter(k=>k.startsWith(prefix(who))&&owned(k.slice(prefix(who).length))).map(k=>k.slice(prefix(who).length))
+function snapshot(who){return Object.fromEntries(keys(who).map(k=>[k,native.getItem(prefix(who)+k)]))}
+function currentOnly(){
+ if(initial!==native.getItem(epoch)||first!==native.getItem(registry)||native.getItem(lock))throw Error('Study data changed in another window. Reload to continue.')
+}
+const db=(n,who=id)=>n+(who==='main'?'':'.'+who)
+const visible=()=>Object.keys(native).filter(k=>!k.startsWith(addr)&&![registry,epoch,lock].includes(k)&&(!owned(k)||id==='main')).concat(id==='main'?[]:keys(id))
+const path=k=>owned(String(k))?prefix(id)+String(k):String(k)
+const facade={
+ getItem:k=>native.getItem(path(k)),
+ setItem:(k,v)=>{currentOnly();native.setItem(path(k),String(v))},
+ removeItem:k=>{currentOnly();native.removeItem(path(k))},
+ key:i=>visible()[i]??null
+}
+const view=new Proxy(Object.create(null),{
+ get:(_,k)=>typeof k==='symbol'?undefined:k==='length'?visible().length:Object.hasOwn(facade,k)?facade[k]:facade.getItem(k)??undefined,
+ set:(_,k,v)=>{facade.setItem(k,v);return true},
+ deleteProperty:(_,k)=>{facade.removeItem(k);return true},
+ ownKeys:()=>visible(),
+ has:(_,k)=>Object.hasOwn(facade,k)||facade.getItem(k)!==null,
+ getOwnPropertyDescriptor(_,k){if(facade.getItem(k)!==null)return {enumerable:true,configurable:true,writable:true,value:facade.getItem(k)}}
+})
+// Keep the primary profile on the original keys. No migration or reset on startup.
+Object.defineProperty(window,'localStorage',{configurable:true,value:view})
+const stale=()=>{if(initial!==native.getItem(epoch)||first!==native.getItem(registry))location.reload()}
+window.addEventListener('storage',e=>{if(e.key===epoch||e.key===registry)setTimeout(stale,100)})
+window.addEventListener('pageshow',e=>{if(e.persisted)stale()})
+window.profile103={native,registry,epoch,lock,defaults,current,first,id,token,db,read,snapshot,owned,prefix,currentOnly}
+})();
+
 ;window.CurioVoice=(()=>{
  const engine=window.speechSynthesis,key='curio-narrator-v8',base='http://127.0.0.1:8880/v1/audio/'
  const dialog=document.createElement('dialog'),strip=document.createElement('div')
@@ -276,6 +321,7 @@ function render(){
  const [page,a,b]=location.hash.slice(1).split('/'),i=+a,j=+b
  $('app').className=''
  window.CurioNine?.halt()
+ if(page==='data103'&&window.data103){window.data103();return}
  renderPage()
  if(window.CurioNine?.inside(page))return
  CurioDesk.route(page,i,j)
@@ -3635,7 +3681,7 @@ function packet50(i,j){
 const labRequest50=(method,opt={})=>(window.curioFetch||window.fetch.bind(window))('./_curio/'+method,{...opt,headers:{'Content-Type':'application/json','X-Curio':'study'}})
 function dbLab50(){
  return new Promise((resolve,reject)=>{
-  const q=indexedDB.open('curio-comparisons-50',1)
+  const q=indexedDB.open(window.profile103.db('curio-comparisons-50'),1)
   q.onupgradeneeded=()=>q.result.createObjectStore('runs',{keyPath:'key'})
   q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)
  })
@@ -7037,7 +7083,7 @@ function tour10(m,i,j){
  const header=idx?group(go('home','← Home'),go('catalog90','All courses'),go(x.address('course90'),name10(x)),go(x.address(),'Chapter guide'),'<button data-voice8>Reading voice</button>'):group(go('home','← Home'),go('catalog90','All courses'),go('workshops91','Workshops'))
  const jump=idx?picker('unit10',x.e?'Elective':'Chapter',list(x.i),x.j):''
  const primary=idx?group(go('home','Home'),m==='class10'?jump10(x,'transfer10','Try a new case',true):jump10(x,'class10','Classroom',true),btn('navToggle10','Tools ▾')):''
- app().innerHTML='<article class="nine skipLex ten10"><div class=onSmall10>'+primary+'</div><div id=moreNav10 class="'+(idx?'expand10':'')+'">'+header+rail10(x,m)+'</div>'+'<div class=title10><div>'+mark(idx?name10(x)+'   ·   '+panelNames10[idx]:'Curio Academy   ·   10.2')+'<h1>'+h(idx?x.title:'Your learning desk')+'</h1></div>'+jump+'</div><div id=body10></div><small id=status30 role=status>Saved with your study records.</small></article>'
+ app().innerHTML='<article class="nine skipLex ten10"><div class=onSmall10>'+primary+'</div><div id=moreNav10 class="'+(idx?'expand10':'')+'">'+header+rail10(x,m)+'</div>'+'<div class=title10><div>'+mark(idx?name10(x)+'   ·   '+panelNames10[idx]:'Curio Academy   ·   10.3')+'<h1>'+h(idx?x.title:'Your learning desk')+'</h1></div>'+jump+'</div><div id=body10></div><small id=status30 role=status>Saved with your study records.</small></article>'
  if($('navToggle10')){const b=$('navToggle10');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','moreNav10');b.onclick=()=>{const show=$('moreNav10').classList.toggle('navShown10');b.setAttribute('aria-expanded',show);b.textContent=show?'Tools ▴':'Tools ▾'}}
  if(idx)$('unit10').onchange=e=>to(m+'/'+x.i+'/'+e.target.value)
  const f=[desk10,lesson10,transfer10,bench10,degree10,studio10,mentor10][idx]
@@ -7669,7 +7715,7 @@ function mentor10(x,r){
 
 function home10(){
  const t=ten10(),q=today10(),x=t.focus&&by10[t.focus]?book10(t.focus):last10()
- return '<div class=home10><div>'+mark(t.focus?'Pinned course':v().last?'Recent course':'Suggested start  ·  10.2')+'<strong>'+h(name10(x))+'</strong><small>'+h(x.title)+'</small></div>'+group(jump10(x,'class10','Open classroom →',true),go('daily10',q.length?q.length+' to review':'Learning desk'),go('tracks10','20 subject paths'))+'</div>'
+ return '<div class=home10><div>'+mark(t.focus?'Pinned course':v().last?'Recent course':'Suggested start  ·  10.3')+'<strong>'+h(name10(x))+'</strong><small>'+h(x.title)+'</small></div>'+group(jump10(x,'class10','Open classroom →',true),go('daily10',q.length?q.length+' to review':'Learning desk'),go('tracks10','20 subject paths'))+'</div>'
 }
 function desk10(x){
  const t=ten10(),focus=t.focus&&by10[t.focus]?book10(t.focus):x,rows=hist10(),due=today10()
@@ -7777,6 +7823,17 @@ for(const [k,[idea,worked]] of Object.entries(bridge10)){
 
 
 
+window.resetCatalog103={units:shelf9.units,cases:cases91,labs:sim91,collective:collective10,groups:groups9,rows:[],byKey:Object.create(null)}
+window.resetCatalog103.prepare=()=>{
+ const c=window.resetCatalog103
+ if(c.rows.length)return c
+ for(const [k,i,j]of indexList10){
+  const u=unit(i,j)
+  const row=[k,i,j,u.title,tagName(i),area10(u)]
+  c.rows.push(row);c.byKey[k]=row
+ }
+ return c
+}
 return {home,screen,inside,subjectScope,catalogForProf,index9,notes9,halt(){halt10();active9?.abort();CurioVoice.stop()}}})();
 const routes40={...modes80,work61,brief61,pair61,short61,room60,practice60,lab60,research60,major60,study60,check50,world50,review50,model50,path40:placement40,desk40,studio40:lab40,trial40,oral40,degree40}
 const names40={...labels80,work61:'Open practice',brief61:'Field assignment',pair61:'Written cases',short61:'Elective cases',room60:'Guided study',practice60:'Change one thing',lab60:'Experiment',research60:'Field notebook',major60:'My program',study60:'Teaching study',check50:'Skill check',world50:'Rule lab',review50:'Skill checks',model50:'Compare lessons',path40:'My path',desk40:'Your study desk',studio40:'Hands-on labs',trial40:'Learning experiment',oral40:'Practice a defense',degree40:'Program plan'}
