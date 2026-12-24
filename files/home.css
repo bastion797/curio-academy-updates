@@ -1112,3 +1112,16 @@ body:has(#caFinder[open]){overflow:hidden}
 .nine .sample9{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box}
 .nine .sample9 code{white-space:inherit}
 
+
+.nine .reader102,.nine .paragraph9{max-width:73ch;margin-inline:auto;overflow-wrap:anywhere}
+.nine .reader102 p,.nine .paragraph9 p.qtext{font-size:clamp(17px,1.3vw,19px);line-height:1.73;margin:1em 0}
+.nine .reader102 h3,.nine .paragraph9 h3{font:600 clamp(20px,1.65vw,24px)/1.28 Georgia,serif;color:#e9e2fe;margin:1.65em 0 .55em}
+.nine .reader102 h3:first-child,.nine .paragraph9 h3:first-child{margin-top:.65em}
+.nine .reader102 .gloss102,.nine .paragraph9 .gloss102{color:#9ce3d1;font-weight:600}
+.nine .repair102,.nine .revised102{padding:1rem;margin:1.2em 0;border-left:3px solid #8bdac7;background:#93e2c609;overflow-wrap:anywhere}
+.nine .revised102{border-left-color:#9582bf;background:#d3bcff06}
+.nine .repair102 pre{font-size:15px}
+.nine .minor102{display:block;font:500 .88rem/1.4 system-ui;color:#ccc4de;margin:.85rem 0}
+.nine .revised102 .qtext:first-child{margin-top:0}
+.nine .reader102 code{tab-size:2}
+
