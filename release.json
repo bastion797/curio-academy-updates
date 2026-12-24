@@ -1,21 +1,21 @@
 {
   "app": {
-    "version": "10.2.0",
-    "notes": "Revised textbook readings, clearer project instructions and worked examples for missing steps. Open Classroom and select Textbook. Refresh your offline copy on your companion device.",
+    "version": "10.3.0",
+    "notes": "Updating keeps existing progress in My learning. Open More > Data & progress to add profiles, create backups or review optional resets. Refresh offline copies before syncing resets.",
     "files": {
-      "app.js": "cd62793d90d0f47c28a9e565da45bdd48ad74dc91b890a4d2b76c7b622ce8ab4",
+      "app.js": "ba1e6ae2801720fe38ccb3d44cf934d42584264ffccdad6a71edd19e61e7efea",
       "atlas.js": "f4e3e5989d9db51cfc72cd252c3cc7bdd8fb263bd0bde6e1153ab9dbba971ba0",
       "boot.js": "8dfe6750f9aa4183386d00d90325fe0fd8d321ed45facebaec2af0e9ad1cdaec",
-      "campus.js": "e6d1222ee8a8e05269358b140c720d4bcd0a1146468bbeb7fb528603a0438d4a",
-      "home.css": "fd5194aa8343e6d52fd3602004f4f69d4272150d7f096e21244db0917e569cdf",
+      "campus.js": "1b9bf000ec40dd6d44f8a9687961207e8eea76b1b685a498f6bd2f7ec9357072",
+      "home.css": "8cf049d283879835ff5d3fd65e0163183fb5c4368de12559695eb44f32f16963",
       "learning.js": "e78678847eb0058851a32960087780a9d2a3e3c9e8862c922ab6eeb91122fac5",
       "manage.js": "43ab7d71b7da9bbef71b155e5717b786032742e53687bd33eb0676844e75d17b",
       "casebook.js": "ed684a9875ba444d60dd516af8d8e4ab66050fef22572ea06fdd371c56ef198a",
       "illustrated.css": "8f34417c9d6b776a591d6d49a3a883ff0d4c432222fbfb0712f2dc4b1aee552a",
-      "longform.js": "984d016b961de42ddefe96f5af0deff4cfc8f6861cd4374e4c521fecdbfedb3f",
+      "longform.js": "b117dc496356e471d34697a1017495f89a81afab9ff14379b4de152a3bd9a2b2",
       "reader.js": "7ae033069d4b4ed9b660cf331939a9ff2dce9c6e15214ca2534dc2238e212360",
       "curriculum.js": "1c99b577a8ff65ccbe2fd9fcdd1fcadc756146792346c28b6a549594db54929f",
-      "prof.js": "155741ead8d08c539dc74521e9ac587431bec2483667de8adab54a7361d17285",
+      "prof.js": "fa1412865178185812ae89ddab94d507cbd0662f08fbb79334881c814a504504",
       "labs.js": "38210c7445d3fa92b95272ec1944fc15673fe1c3dd93e267ff71a2d076aa2133",
       "service9.js": "d66f6ef55147eaadf7987186882fe52fa61783a7294c63beff675f40e4efb9dd",
       "shelf0.json": "efd583e4a8af7e5e986bfaf4008108449ec12ead516b38bc4af6174ee69b8034",
@@ -27,7 +27,7 @@
   },
   "courses": {
     "version": "1.1.0",
-    "notes": "Install Application 10.2.0 for the revised explanations and exercises.",
+    "notes": "The course library is unchanged. Install Application 10.3.0 for the new data controls.",
     "files": {}
   }
 }
