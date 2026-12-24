@@ -1099,3 +1099,16 @@ body:has(#caFinder[open]){overflow:hidden}
  .ten10 .t10block{scroll-margin-top:110px}
 }
 
+
+.nine .clarify101{margin:18px 0 12px;max-width:100%;min-width:0}
+.nine .clarify101 summary{color:#d4c6fc}
+.nine .clarify101 .n9pick,.nine .clarify101 select{width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block}
+.nine .clarify101 small{display:block;line-height:1.55;color:#c0bbd8;margin-top:.8rem}
+.nine .excerpt101,.nine .issue101{margin:1.15em 0;padding:.85em 1em;border-left:3px solid #81d7c5;background:#ffffff07;overflow-wrap:anywhere}
+.nine .excerpt101>a{display:block;font-size:.92em}
+.nine .excerpt101 details{margin:8px 0 0}
+.nine .excerpt101 summary{font-size:.9em;padding:8px}
+.nine .issue101 p,.nine .clarify101 textarea{white-space:pre-wrap}
+.nine .sample9{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box}
+.nine .sample9 code{white-space:inherit}
+
